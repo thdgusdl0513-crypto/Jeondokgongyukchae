@@ -123,10 +123,17 @@
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
  document.getElementById('quickAdd').addEventListener('click',()=>document.getElementById('addOpen')?.click());
  document.getElementById('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+ // 탭: 발제문 / 내 기록 중 하나만 보여요 (고른 탭은 이 기기에 기억)
  const links=[...document.querySelectorAll('.toc a')];
- const mark = id => links.forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+id)));
- links.forEach(a=>a.addEventListener('click',()=>mark(a.hash.slice(1))));
- if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{const e=entries.filter(x=>x.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(e)mark(e.target.id)},{rootMargin:'-18% 0px -55% 0px'});document.querySelectorAll('.sec').forEach(el=>io.observe(el));}
+ const tab = id => {
+  id = id==='s-notes'?'s-notes':'s-topics';
+  links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-current',String(on));a.setAttribute('aria-selected',String(on))});
+  document.querySelectorAll('#book .sec').forEach(el=>el.classList.toggle('hide',el.id!==id));
+  store('bc-ui-tab',id);
+ };
+ links.forEach(a=>{a.setAttribute('role','tab');a.addEventListener('click',e=>{e.preventDefault();tab(a.hash.slice(1));const t=document.querySelector('.toc');if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})})});
+ document.querySelector('.toc').setAttribute('role','tablist');
+ tab(read('bc-ui-tab','s-topics'));
 })();
 </script>
 <script type="module">
