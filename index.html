@@ -27,7 +27,7 @@
 /* header */
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.brand{display:flex;align-items:center;gap:10px;color:var(--plum);font-family:"Gowun Batang",serif;font-size:17px;font-weight:700}.brand-mark{display:grid;place-items:center;width:37px;height:37px;background:var(--wash);border:1px solid var(--line);border-radius:50%;font-size:19px}.top-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.top-tools button{min-height:38px;padding:6px 10px;font-size:12px}.theme-switch{display:flex;gap:3px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:12px}.theme-switch button{border:0;background:transparent;min-height:32px;padding:4px 8px}.theme-switch button[aria-pressed=true]{background:var(--wash);color:var(--plum);font-weight:700}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:#284b3b;vertical-align:baseline}.dot.brown{background:#926345}.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(22px,4vw,37px);background:var(--hero);color:var(--hero-ink);border-radius:22px;overflow:hidden;isolation:isolate;box-shadow:var(--shadow);margin-bottom:26px}.hero:before{content:"";position:absolute;inset:8px;border:1px solid #e9d6b345;border-radius:16px;pointer-events:none;z-index:-1}.hero h1{font-size:clamp(26px,4.7vw,43px);margin:7px 0 9px}.hero .eyebrow{color:#e5d2a7}.hero .muted{color:var(--hero-soft);margin:0}.hero .bear-art{width:clamp(85px,20vw,168px);filter:drop-shadow(0 5px 0 #0001)}.hero-members{margin-top:10px!important;font-size:12px!important}.shelf-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:10px}.shelf-heading h2{font-size:25px;color:var(--plum)}.shelf-heading p{margin:3px 0 0}.shelf-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.shelf-actions button{font-size:13px;padding:7px 11px;min-height:40px}.view-switch{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);padding:3px;border-radius:12px}.view-switch button{border:0;background:transparent;min-height:32px;padding:5px 9px}.view-switch button[aria-pressed=true]{background:var(--wash);color:var(--plum);font-weight:700}.shelf{display:flex;align-items:flex-end;gap:8px;overflow-x:auto;padding:24px 16px 0;min-height:278px;border:1px solid var(--line);border-bottom:14px solid var(--wood);border-radius:14px 14px 7px 7px;background:linear-gradient(180deg,var(--wash),var(--card));box-shadow:inset 0 4px 14px #0000000a,0 5px 0 #35281912;scrollbar-color:var(--wood) var(--card)}.spine{position:relative;flex:none;width:74px;border:0;border-radius:5px 5px 1px 1px;color:#fff8e9;writing-mode:vertical-rl;padding:18px 9px 10px;font-family:"Gowun Batang",serif;font-weight:700;font-size:16px;line-height:1.4;box-shadow:inset -6px 0 0 #0002,inset 3px 0 0 #fff2,2px 0 4px #0002;display:flex;align-items:center;justify-content:space-between;gap:7px;overflow:hidden;transition:transform .2s}.spine:before{content:"";position:absolute;inset:7px 5px;border-top:1px solid #f9e6bc75;border-bottom:1px solid #f9e6bc75;pointer-events:none}.spine span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:100%}.spine small{font:500 11px "Noto Sans KR",sans-serif;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spine.on,.spine.on:hover{transform:translateY(-13px);outline:2px solid var(--focus);outline-offset:2px}.spine.next::after{content:"다음 책";writing-mode:horizontal-tb;font:700 10px "Noto Sans KR";background:#e5d2a7;color:#493321;padding:3px 5px;border-radius:3px;flex:none}.addspine{flex:none;width:68px;height:146px;border:1px dashed var(--brown);border-bottom:0;border-radius:6px 6px 0 0;background:var(--card);color:var(--brown);font-size:26px;display:grid;place-content:center;text-align:center;gap:2px}.addspine small{font-size:11px}.empty{align-self:center;color:var(--soft);padding:0 10px 30px;min-width:120px}.shelf.list-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));align-items:stretch;min-height:0;overflow:visible;padding:12px;border-bottom-width:1px;gap:9px}.shelf.list-view .spine{writing-mode:horizontal-tb;width:100%;height:auto!important;min-height:88px;align-items:flex-start;justify-content:center;flex-direction:column;padding:13px 15px;gap:4px;border-radius:8px;text-align:left}.shelf.list-view .spine:before{display:none}.shelf.list-view .spine span{white-space:normal;overflow-wrap:anywhere}.shelf.list-view .spine small{max-width:100%}.shelf.list-view .spine.on{transform:none}.shelf.list-view .addspine{width:100%;height:auto;min-height:88px;border-bottom:1px dashed var(--brown);border-radius:8px}.shelf.list-view .empty{padding:12px}.panel{margin-top:15px;padding:20px;border:1px solid var(--line);border-radius:17px;background:var(--card);display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));box-shadow:var(--shadow)}#addHead{font-family:"Gowun Batang",serif;font-size:23px;color:var(--plum)}#status:empty{display:none}
 /* open notebook */
-#book{padding-top:28px;padding-bottom:30px}.bhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding:22px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brown);border-radius:17px;box-shadow:var(--shadow)}.bhead h2{font-size:clamp(26px,4vw,38px);color:var(--plum);overflow-wrap:anywhere}.bhead #bToggle{font-size:13px;background:var(--wash);color:var(--plum);font-weight:700}.book-label{color:var(--brown);margin-bottom:5px}.toc{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px 0;background:var(--bg);margin:12px 0 4px}.toc a{display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;min-height:46px;padding:8px;border-radius:11px;background:var(--card);border:1px solid var(--line);color:var(--plum);text-decoration:none;font-size:14px;font-weight:700}.toc a[aria-current=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.sec{margin-top:16px;padding:clamp(17px,3vw,26px);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);scroll-margin-top:72px}.sec h3{font-size:clamp(22px,3vw,27px);margin-bottom:6px;color:var(--plum);display:flex;align-items:center;flex-wrap:wrap;gap:4px}.sec h3 .tag{margin-left:auto}.sec>p{margin:7px 0 0}.section-icon{display:inline-grid;place-items:center;width:36px;height:36px;margin-right:4px;border-radius:11px;background:var(--wash);font-size:20px;flex:none}.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:9px;overflow-wrap:anywhere}.card .who{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:var(--plum)}.card .who>span:first-child:before{content:"🐻";font-size:16px;margin-right:7px}.card p{margin:0;white-space:pre-wrap}.me{font-size:12px;background:var(--gold);color:#513b26;padding:2px 8px;border-radius:99px}.lnk{background:none;border:0;padding:4px 7px;min-height:36px;color:var(--soft);font-size:13px;text-decoration:underline;text-underline-offset:3px}.composer{display:grid;gap:14px;margin-top:16px;padding:clamp(13px,3vw,20px);border-radius:14px;border:1px solid var(--line);background:var(--wash)}.composer .row button:not(.lnk){flex:1 1 auto}.composer #ideaBox:empty{display:none}.ai{margin-top:16px;display:grid;gap:14px}.ai .sum{font-family:"Gowun Batang",serif;font-size:19px;line-height:1.85;padding:18px 20px;background:var(--wash);border-radius:12px;border-left:4px solid var(--accent);margin:0}.ai h4{margin:6px 0 0;font-size:16px;color:var(--plum)}.ai ul{margin:0;padding-left:20px}.ai li{margin:6px 0}.carry{padding:16px 18px;border-radius:12px;background:var(--gold);color:#513b26;font-weight:700}.results{display:grid;gap:6px;max-height:340px;overflow-y:auto}.results:empty{display:none}.hit{display:flex;gap:12px;align-items:center;text-align:left;padding:9px;min-height:72px;border-radius:10px}.hit img,.hit .ph{width:44px;height:62px;object-fit:cover;border-radius:3px;flex:none;background:var(--line)}.hit span{display:grid}.hit small{color:var(--soft)}.cover{width:76px;height:108px;object-fit:cover;border-radius:4px;box-shadow:0 4px 12px #0003;flex:none}.card textarea{min-height:90px}.empty-state{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:12px;padding:19px 12px;margin:0;background:var(--paper)}.empty-state span{display:block;font-size:24px;margin-bottom:4px}.footer-note{padding:24px 12px calc(30px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-family:"Gowun Batang",serif;font-size:14px}.footer-note p{margin:4px 0}.footer-note .eyebrow{font-size:10px;color:var(--brown)}#backTop{font-size:12px;min-height:36px;padding:5px 12px;margin-top:8px}
+#book{padding-top:28px;padding-bottom:30px}.bhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding:22px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brown);border-radius:17px;box-shadow:var(--shadow)}.bhead h2{font-size:clamp(26px,4vw,38px);color:var(--plum);overflow-wrap:anywhere}.bhead #bToggle{font-size:13px;background:var(--wash);color:var(--plum);font-weight:700}.book-label{color:var(--brown);margin-bottom:5px}.toc{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;background:var(--bg);margin:12px 0 4px}.toc a{display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;min-height:46px;padding:8px;border-radius:11px;background:var(--card);border:1px solid var(--line);color:var(--plum);text-decoration:none;font-size:14px;font-weight:700}.toc a[aria-current=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.sec{margin-top:16px;padding:clamp(17px,3vw,26px);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);scroll-margin-top:72px}.sec h3{font-size:clamp(22px,3vw,27px);margin-bottom:6px;color:var(--plum);display:flex;align-items:center;flex-wrap:wrap;gap:4px}.sec h3 .tag{margin-left:auto}.sec>p{margin:7px 0 0}.section-icon{display:inline-grid;place-items:center;width:36px;height:36px;margin-right:4px;border-radius:11px;background:var(--wash);font-size:20px;flex:none}.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:9px;overflow-wrap:anywhere}.card .who{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:var(--plum)}.card .who>span:first-child:before{content:"🐻";font-size:16px;margin-right:7px}.card p{margin:0;white-space:pre-wrap}.me{font-size:12px;background:var(--gold);color:#513b26;padding:2px 8px;border-radius:99px}.lnk{background:none;border:0;padding:4px 7px;min-height:36px;color:var(--soft);font-size:13px;text-decoration:underline;text-underline-offset:3px}.composer{display:grid;gap:14px;margin-top:16px;padding:clamp(13px,3vw,20px);border-radius:14px;border:1px solid var(--line);background:var(--wash)}.composer .row button:not(.lnk){flex:1 1 auto}.composer #ideaBox:empty{display:none}.ai{margin-top:16px;display:grid;gap:14px}.ai .sum{font-family:"Gowun Batang",serif;font-size:19px;line-height:1.85;padding:18px 20px;background:var(--wash);border-radius:12px;border-left:4px solid var(--accent);margin:0}.ai h4{margin:6px 0 0;font-size:16px;color:var(--plum)}.ai ul{margin:0;padding-left:20px}.ai li{margin:6px 0}.carry{padding:16px 18px;border-radius:12px;background:var(--gold);color:#513b26;font-weight:700}.results{display:grid;gap:6px;max-height:340px;overflow-y:auto}.results:empty{display:none}.hit{display:flex;gap:12px;align-items:center;text-align:left;padding:9px;min-height:72px;border-radius:10px}.hit img,.hit .ph{width:44px;height:62px;object-fit:cover;border-radius:3px;flex:none;background:var(--line)}.hit span{display:grid}.hit small{color:var(--soft)}.cover{width:76px;height:108px;object-fit:cover;border-radius:4px;box-shadow:0 4px 12px #0003;flex:none}.card textarea{min-height:90px}.empty-state{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:12px;padding:19px 12px;margin:0;background:var(--paper)}.empty-state span{display:block;font-size:24px;margin-bottom:4px}.footer-note{padding:24px 12px calc(30px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-family:"Gowun Batang",serif;font-size:14px}.footer-note p{margin:4px 0}.footer-note .eyebrow{font-size:10px;color:var(--brown)}#backTop{font-size:12px;min-height:36px;padding:5px 12px;margin-top:8px}
 @media(max-width:560px){.band{padding-inline:15px}.hero{gap:6px;padding:23px 18px}.hero .bear-art{width:90px}.hero h1{font-size:27px}.hero .muted{font-size:13px}.top{gap:8px}.brand{font-size:15px}.brand-mark{width:32px;height:32px}.top-tools{gap:4px}.top-tools button{padding:5px 7px}.shelf-heading{align-items:flex-start}.shelf-heading h2{font-size:23px}.shelf-actions{width:100%;justify-content:space-between}.shelf{min-height:264px;padding-inline:12px}.spine{width:66px}.bhead{padding:16px}.bhead>.row:last-child{width:100%}.toc{gap:4px}.toc a{font-size:12px;padding:6px 4px;gap:3px}.sec{padding:15px}.sec h3{font-size:22px}.section-icon{width:30px;height:30px;font-size:17px;margin-right:2px}.tag{font-size:10px;padding:4px 6px}.composer{padding:12px}.composer button{font-size:14px}.box .row{font-size:12px}.shelf.list-view{grid-template-columns:1fr 1fr}.shelf.list-view .spine{padding:10px;font-size:14px}.shelf.list-view .empty{grid-column:1/-1}}
 @media(max-width:360px){.hero .bear-art{width:70px}.hero h1{font-size:24px}.shelf.list-view{grid-template-columns:1fr}.toc a{font-size:11px}.section-icon{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -83,7 +83,7 @@
    <div class="row" style="flex-wrap:nowrap;align-items:start;gap:16px"><img id="bCover" class="cover hide" alt=""><div><div class="eyebrow book-label">Reading notebook</div><h2 id="bTitle"></h2><p class="muted" id="bMeta" style="margin:6px 0 0"></p></div></div>
    <div class="row"><button id="bToggle"></button><button id="bEdit" class="lnk">책 정보 수정</button><button id="bDelete" class="lnk">책 삭제</button></div>
   </div>
-  <nav class="toc" aria-label="독서 기록 메뉴"><a href="#s-topics"><span aria-hidden="true">💬</span>발제문</a><a href="#s-notes"><span aria-hidden="true">📓</span>내 기록</a><a href="#s-ai"><span aria-hidden="true">🌿</span>생각 확장</a></nav>
+  <nav class="toc" aria-label="독서 기록 메뉴"><a href="#s-topics"><span aria-hidden="true">💬</span>발제문</a><a href="#s-notes"><span aria-hidden="true">📓</span>내 기록</a></nav>
 
   <div class="sec" id="s-topics">
    <h3><span class="section-icon" aria-hidden="true">💬</span>발제문<span class="tag pub">👥 모두 공유</span></h3>
@@ -91,8 +91,7 @@
    <div class="cards" id="topicList"></div>
    <div class="composer">
     <label>내 발제문<textarea id="topicText" placeholder="예: 주인공이 끝내 떠나지 않은 이유는 두려움일까, 책임일까?"></textarea></label>
-    <div class="row"><button class="pri" id="topicSave">발제문 올리기</button><button id="topicIdea">💡 발제 아이디어 받기</button></div>
-    <div id="ideaBox"></div>
+    <div class="row"><button class="pri" id="topicSave">발제문 올리기</button></div>
    </div>
   </div>
 
@@ -107,12 +106,6 @@
    </div>
   </div>
 
-  <div class="sec" id="s-ai">
-   <h3><span class="section-icon" aria-hidden="true">🌿</span>종합 · 생각 확장<span class="tag pri">🔒 나만 보기</span></h3>
-   <p class="muted">모두의 발제문과 내 기록을 모아 공통점과 갈린 지점을 정리하고, 내가 다음에 뻗어나갈 생각을 제안해요.</p>
-   <div class="row" style="margin-top:12px"><button class="pri" id="aiRun">✦ 기록 종합하기</button><button class="lnk hide" id="aiDel">종합 지우기</button><span class="muted" id="aiState"></span></div>
-   <div id="aiOut"></div>
-  </div>
  </div>
 </section>
 <footer class="footer-note"><p>🐻 &nbsp; 책을 읽고, 마음을 나누는 시간.</p><p class="eyebrow">The Little Reading Room</p><button type="button" id="backTop">↑ 책장으로</button></footer>
@@ -241,8 +234,6 @@ function renderBook() {
   renderTopics(b);
   const n = S.notes[b.id] || {};
   for (const [id, k] of [['#nQuote', 'quote'], ['#nOthers', 'others'], ['#nMine', 'mine']]) if (document.activeElement !== $(id)) $(id).value = n[k] || '';
-  $('#aiDel').classList.toggle('hide', !n.ai);
-  renderAI(n.ai);
 }
 function renderTopics(b) {
   const tp = S.topics.filter(t => t.bookId === b.id).sort((a, c) => (a.createdAt || 0) - (c.createdAt || 0));
@@ -255,22 +246,12 @@ function renderTopics(b) {
     return `<article class="card"><div class="who"><span>${esc(S.members[t.uid] || t.name)}${mine ? ' <span class="me">나</span>' : ''}${t.editedAt ? ' <small class="muted">(수정됨)</small>' : ''}</span>${tools}</div>${body}</article>`;
   }).join('') : '<p class="muted empty-state"><span aria-hidden="true">☕</span>아직 올라온 발제문이 없어요. 첫 질문을 남겨 보세요.</p>';
 }
-function renderAI(a) {
-  const out = $('#aiOut');
-  if (!a) { out.innerHTML = '<p class="muted" style="margin-top:12px">모임 후 내 기록을 남기고 ‘기록 종합하기’를 눌러 보세요.</p>'; return; }
-  const li = x => (x || []).map(v => `<li>${esc(v)}</li>`).join('');
-  out.innerHTML = `<div class="ai"><p class="sum">${esc(a.summary)}</p>
-  <div class="cards" style="margin-top:0"><div class="card"><h4>함께 모인 생각</h4><ul>${li(a.common)}</ul></div><div class="card"><h4>생각이 갈린 지점</h4><ul>${li(a.diverge)}</ul></div></div>
-  <div class="card" style="border-top:4px solid var(--plum)"><h4>내 생각의 핵심</h4><p>${esc(a.core)}</p><h4>다음에 뻗어나갈 생각</h4><ul>${li(a.next)}</ul></div>
-  ${a.carry ? `<div class="carry">다음 모임으로 가져갈 질문 — ${esc(a.carry)}</div>` : ''}
-  <p class="muted">${a.at ? new Date(a.at).toLocaleString('ko-KR') : ''} 종합</p></div>`;
-}
 
 /* ---------- 책 ---------- */
 $('#shelf').addEventListener('click', e => {
   if (e.target.closest('#addOpen')) { openForm(null); return; }
   const s = e.target.closest('.spine'); if (!s) return;
-  S.sel = s.dataset.id; $('#ideaBox').innerHTML = ''; render();
+  S.sel = s.dataset.id; render();
   $('#book').scrollIntoView({ behavior: 'smooth' });
 });
 // 책 추가 / 수정 폼 (editBookId가 있으면 수정)
@@ -360,20 +341,14 @@ $('#topicList').addEventListener('click', async e => {
 });
 
 /* ---------- 내 기록 · 종합 지우기 ---------- */
-let nArm = 0, aArm = 0;
+let nArm = 0;
 $('#nDel').onclick = async e => {
   if (Date.now() - nArm > 4000) { nArm = Date.now(); e.target.textContent = '한 번 더 누르면 지워져요'; return; }
   e.target.textContent = '내 기록 지우기'; clearTimeout(nt);
-  const n = S.notes[S.sel] || {};
   try {
-    await setDoc(doc(fs, 'users', S.uid, 'notes', S.sel), { quote: '', others: '', mine: '', ai: n.ai || null, updatedAt: Date.now() });
+    await setDoc(doc(fs, 'users', S.uid, 'notes', S.sel), { quote: '', others: '', mine: '', updatedAt: Date.now() });
     ['#nQuote', '#nOthers', '#nMine'].forEach(id => $(id).value = ''); $('#nState').textContent = '기록을 지웠어요';
   } catch (err) { say('지우지 못했어요.'); }
-};
-$('#aiDel').onclick = async e => {
-  if (Date.now() - aArm > 4000) { aArm = Date.now(); e.target.textContent = '한 번 더 누르면 지워져요'; return; }
-  e.target.textContent = '종합 지우기';
-  try { await updateDoc(doc(fs, 'users', S.uid, 'notes', S.sel), { ai: null }); } catch (err) { say('지우지 못했어요.'); }
 };
 
 /* ---------- 내 기록 (나만 보기, 자동 저장) ---------- */
@@ -387,62 +362,6 @@ let nt;
   }, 800);
 }));
 
-/* ---------- AI (Vercel 서버 함수 /api/ai 를 거쳐 Gemini 호출, 키는 서버에만 있어요) ---------- */
-async function gemini(prompt) {
-  const token = await auth.currentUser.getIdToken();
-  const r = await fetch('/api/ai', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
-    body: JSON.stringify({ prompt })
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'AI 호출에 실패했어요.');
-  return j.result;
-}
-$('#aiRun').onclick = async () => {
-  const b = S.books.find(x => x.id === S.sel); if (!b) return;
-  const n = S.notes[b.id] || {}, btn = $('#aiRun');
-  const tp = S.topics.filter(t => t.bookId === b.id).map(t => `- ${S.members[t.uid] || t.name}: ${t.text}`).join('\n') || '(없음)';
-  btn.disabled = true; $('#aiState').textContent = '기록을 읽는 중…';
-  try {
-    const a = await gemini(`너는 4명이 하는 독서모임의 기록을 정리하는 다정하고 깊이 있는 도우미야. 아래 기록만 근거로, 지어내지 말고 한국어로 정리해.
-기록한 사람: ${S.name}
-책: 《${b.title}》 ${b.author || ''}
-[멤버들의 발제문]
-${tp}
-[${S.name}이 적은 인상 깊은 구절]
-${n.quote || '(없음)'}
-[${S.name}이 모임에서 들은 다른 멤버들의 생각]
-${n.others || '(없음)'}
-[${S.name}의 생각]
-${n.mine || '(없음)'}
-
-다음 형식의 JSON만 출력해:
-{"summary":"모임 전체의 흐름과 핵심을 3~4문장으로","common":["여러 사람이 공통으로 닿은 생각 2~4개"],"diverge":["의견이 갈린 지점 2~3개, 누가 어떻게 달랐는지 이름과 함께"],"core":"${S.name} 생각의 핵심 한 문장","next":["${S.name}이 다음에 한 걸음 더 뻗어나갈 수 있는 질문이나 생각 3~4개. 다른 멤버 의견과 연결하거나 책 밖의 삶·사회·다른 작품으로 확장"],"carry":"다음 모임으로 이어 가져갈 열린 질문 하나"}`);
-    a.at = Date.now();
-    await setDoc(doc(fs, 'users', S.uid, 'notes', b.id), { ai: a }, { merge: true });
-    $('#aiState').textContent = '';
-  } catch (err) { $('#aiState').textContent = err.message; }
-  btn.disabled = false;
-};
-$('#topicIdea').onclick = async () => {
-  const b = S.books.find(x => x.id === S.sel); if (!b) return;
-  const box = $('#ideaBox'); box.innerHTML = '<p class="muted">발제 아이디어를 고르는 중…</p>';
-  const past = S.books.filter(x => x.id !== b.id && S.notes[x.id]?.ai).map(x => `《${x.title}》: ${(S.notes[x.id].ai.next || []).join(' / ')} / ${S.notes[x.id].ai.carry || ''}`).join('\n') || '(없음)';
-  const tp = S.topics.filter(t => t.bookId === b.id).map(t => '- ' + t.text).join('\n') || '(없음)';
-  try {
-    const r = await gemini(`독서모임 발제문을 준비하는 사람(${S.name})을 도와줘. 이번 책: 《${b.title}》 ${b.author || ''}.
-이 사람이 지난 모임들에서 이어오던 질문:
-${past}
-이미 올라온 발제문:
-${tp}
-이미 올라온 것과 겹치지 않으면서 이전 질문을 이어갈 수 있는 발제문 3개를 제안해. 책 내용을 확실히 모르면 줄거리를 지어내지 말고 주제·형식 중심으로 물어.
-JSON만: {"ideas":[{"q":"발제 질문 한두 문장","why":"왜 좋은 질문인지 한 문장"}]}`);
-    const ideas = r.ideas || [];
-    box.innerHTML = '<div class="cards">' + ideas.map((x, i) => `<div class="card"><p><b>${esc(x.q)}</b></p><p class="muted">${esc(x.why)}</p><button class="lnk" data-use="${i}" style="align-self:start">이걸로 쓰기</button></div>`).join('') + '</div>';
-    box.onclick = e => { const u = e.target.closest('[data-use]'); if (u) { $('#topicText').value = ideas[+u.dataset.use].q; $('#topicText').focus(); } };
-  } catch (err) { box.innerHTML = `<p class="muted">${esc(err.message)}</p>`; }
-};
 </script>
 </body>
 </html>
