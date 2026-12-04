@@ -31,6 +31,16 @@
 .pw-wrap{position:relative;display:block}.pw-wrap input{padding-right:70px}.pw-eye{position:absolute;right:5px;top:calc(50% + 2.5px);transform:translateY(-50%);min-height:38px;padding:4px 11px;font-size:13px;border:0;background:var(--wash);color:var(--plum);font-weight:700;border-radius:9px}.pw-eye:hover{transform:translateY(-50%)!important;box-shadow:none!important}
 .opwrap{display:grid;gap:10px}.op-title{font-family:"Gowun Batang",serif;font-size:19px;color:var(--plum)}.op{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px;display:grid;gap:10px}.op-q{margin:0;font-family:"Gowun Batang",serif;font-size:17px;line-height:1.6;white-space:pre-wrap}.op-q small{display:block;font:500 12px "Noto Sans KR",sans-serif;color:var(--brown);margin-bottom:2px}.op-m{display:grid;gap:4px}.op-m b{font-size:13px;color:var(--plum)}.op-m textarea{min-height:52px;margin:0}#exportBook{font-size:13px}
 .ex-sheet{position:fixed;inset:0;z-index:50;background:#0006;display:grid;place-items:end center;padding:16px 12px calc(16px + env(safe-area-inset-bottom))}.ex-card{width:min(460px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:12px;box-shadow:var(--shadow)}.ex-card>b{font-family:"Gowun Batang",serif;font-size:21px;color:var(--plum)}.ex-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ex-btns button{display:grid;gap:2px;min-height:70px}.ex-btns small{font-weight:400;font-size:11px;opacity:.85}#exState:empty{display:none}
+.fx-l{display:grid;gap:6px}.fx-l>b{font-size:14px}
+.fx-view{display:block;width:100%;text-align:left;font:inherit;font-weight:400;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 14px;min-height:50px;border:1px solid transparent;border-radius:11px;background:var(--paper);color:var(--ink);cursor:text;position:relative}
+.fx-view:hover{border-color:var(--line);transform:none!important;box-shadow:none!important}.fx-view.ph{color:var(--soft);border:1px dashed var(--line)}
+.fx-view.ph::before{content:"✎ ";}.fx-view:not(.ph)::after{content:"✎";position:absolute;right:10px;top:8px;font-size:12px;color:var(--soft);opacity:.7}
+.fx-edit{display:grid;gap:8px}.fx-edit textarea{margin:0;min-height:90px;border-color:var(--accent)}.fx-btns{display:flex;gap:6px;justify-content:flex-end}.fx-btns button{min-height:40px;padding:6px 16px;font-size:14px}
+.op-m{display:grid;gap:4px}.op-m .fx-view{min-height:44px;padding:9px 12px}
+#topicList .author{display:flex;align-items:center;gap:10px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+#topicList .av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 16px "Gowun Batang",serif;flex:none}
+#topicList .mine .av{background:var(--gold);color:#513b26}#topicList .an{display:grid;line-height:1.35}#topicList .an b{font-size:16px;color:var(--plum)}#topicList .an small{font-size:12px;color:var(--soft)}
+#topicList .who-tools{display:flex;justify-content:flex-end;margin-top:-4px}
 textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
 @media(max-width:560px){.band{padding-inline:15px}.hero{gap:6px;padding:23px 18px}.hero .bear-art{width:90px}.hero h1{font-size:27px}.hero .muted{font-size:13px}.top{gap:8px}.brand{font-size:15px}.brand-mark{width:32px;height:32px}.top-tools{gap:4px}.top-tools button{padding:5px 7px}.shelf-heading{align-items:flex-start}.shelf-heading h2{font-size:23px}.shelf-actions{width:100%;justify-content:space-between}.shelf{min-height:264px;padding-inline:12px}.spine{width:66px}.bhead{padding:16px}.bhead>.row:last-child{width:100%}.toc{gap:4px}.toc a{font-size:12px;padding:6px 4px;gap:3px}.sec{padding:15px}.sec h3{font-size:22px}.section-icon{width:30px;height:30px;font-size:17px;margin-right:2px}.tag{font-size:10px;padding:4px 6px}.composer{padding:12px}.composer button{font-size:14px}.box .row{font-size:12px}.shelf.list-view{grid-template-columns:1fr 1fr}.shelf.list-view .spine{padding:10px;font-size:14px}.shelf.list-view .empty{grid-column:1/-1}}
 @media(max-width:360px){.hero .bear-art{width:70px}.hero h1{font-size:24px}.shelf.list-view{grid-template-columns:1fr}.toc a{font-size:11px}.section-icon{display:none}}
@@ -101,13 +111,13 @@ textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
 
   <div class="sec" id="s-notes">
    <h3><span class="section-icon" aria-hidden="true">📓</span>내 기록<span class="tag pri">🔒 나만 보기</span></h3>
-   <p class="muted">모임에서 들은 이야기와 내 생각을 남겨요. 다른 멤버는 볼 수 없어요. 입력하면 자동 저장돼요.</p>
+   <p class="muted">모임에서 들은 이야기와 내 생각을 남겨요. 다른 멤버는 볼 수 없어요. 글을 누르면 고칠 수 있고, ‘저장’을 누르면 그대로 고정돼요.</p>
    <div class="composer">
-    <label>인상 깊은 구절<textarea id="nQuote" class="short" rows="1" placeholder="책에서 마음에 남은 한 줄"></textarea></label>
+    <div class="fx-l"><b>인상 깊은 구절</b><div class="fx" data-k="quote" data-ph="책에서 마음에 남은 한 줄"></div></div>
     <div class="opwrap"><b class="op-title">발제별 의견 정리</b><p class="muted" style="margin:2px 0 0">발제마다 각 사람이 한 이야기를 적어요. 나만 볼 수 있어요.</p><div id="opBox"></div></div>
-    <label>그 밖에 나온 이야기<textarea id="nOthers" placeholder="발제 밖에서 오간 이야기, 분위기 등"></textarea></label>
-    <label>내 생각 · 달라진 점<textarea id="nMine" placeholder="모임 전후로 내 생각이 어떻게 움직였나요?"></textarea></label>
-    <div class="row" style="justify-content:space-between"><span class="muted" id="nState"></span><button class="lnk" id="nDel">내 기록 지우기</button></div>
+    <div class="fx-l"><b>그 밖에 나온 이야기</b><div class="fx" data-k="others" data-ph="발제 밖에서 오간 이야기, 분위기 등"></div></div>
+    <div class="fx-l"><b>내 생각 · 달라진 점</b><div class="fx" data-k="mine" data-ph="모임 전후로 내 생각이 어떻게 움직였나요?"></div></div>
+    <div class="row" style="justify-content:flex-end"><button class="lnk" id="nDel">이 책의 내 기록 모두 지우기</button></div>
    </div>
   </div>
 
@@ -262,8 +272,8 @@ function renderBook() {
   if (b.cover && /^https:\/\//.test(b.cover)) { cv.src = b.cover; cv.classList.remove('hide'); } else cv.classList.add('hide');
   renderTopics(b);
   const n = S.notes[b.id] || {};
-  for (const [id, k] of [['#nQuote', 'quote'], ['#nOthers', 'others'], ['#nMine', 'mine']]) if (document.activeElement !== $(id)) $(id).value = n[k] || '';
   renderOpinions(b, n);
+  renderFx();
   requestAnimationFrame(growAll);
 }
 // 발제별 · 사람별 의견 칸 (구조가 바뀔 때만 다시 그리고, 아니면 값만 갱신)
@@ -275,25 +285,46 @@ function renderOpinions(b, n) {
   const key = b.id + '|' + tp.map(t => t.id + ':' + t.text).join(',') + '|' + ms.map(m => m.join(':')).join(',');
   if (key !== opKey) {
     opKey = key;
-    box.innerHTML = tp.length ? tp.map((t, i) => `<div class="op"><p class="op-q"><small>발제 ${i + 1} · ${esc(S.members[t.uid] || t.name)}</small>${esc(t.text)}</p>${ms.map(([uid, name]) => `<label class="op-m"><b>${esc(name)}${uid === S.uid ? ' (나)' : ''}</b><textarea rows="1" data-t="${esc(t.id)}" data-u="${esc(uid)}" placeholder="${esc(name)}의 의견"></textarea></label>`).join('')}</div>`).join('')
+    box.innerHTML = tp.length ? tp.map((t, i) => `<div class="op"><p class="op-q"><small>발제 ${i + 1} · ${esc(S.members[t.uid] || t.name)}</small>${esc(t.text)}</p>${ms.map(([uid, name]) => `<div class="op-m"><b>${esc(name)}${uid === S.uid ? ' (나)' : ''}</b><div class="fx" data-k="op:${esc(t.id)}:${esc(uid)}" data-ph="${esc(name)}의 의견 적기"></div></div>`).join('')}</div>`).join('')
       : '<p class="muted empty-state">발제문이 올라오면 여기에서 발제별로 의견을 정리할 수 있어요.</p>';
   }
-  box.querySelectorAll('textarea').forEach(el => { if (document.activeElement !== el) el.value = op[el.dataset.t]?.[el.dataset.u] || ''; });
 }
-let opTimer, opPending = {};
-$('#opBox').addEventListener('input', e => {
-  const el = e.target; if (!el.dataset.t) return;
-  const bookId = S.sel;
-  (opPending[bookId] ??= {});
-  (opPending[bookId][el.dataset.t] ??= {})[el.dataset.u] = el.value;
-  $('#nState').textContent = '입력 중…'; clearTimeout(opTimer);
-  opTimer = setTimeout(async () => {
-    const all = opPending; opPending = {};
-    try {
-      for (const [bid, byTopic] of Object.entries(all)) await setDoc(doc(fs, 'users', S.uid, 'notes', bid), { byTopic, updatedAt: Date.now() }, { merge: true });
-      $('#nState').textContent = '저장됨';
-    } catch (err) { $('#nState').textContent = '저장하지 못했어요'; }
-  }, 800);
+/* ---------- 고정 글 ↔ 수정 (누르면 수정, 저장하면 고정) ---------- */
+const fxGet = (n, k) => { if (k.startsWith('op:')) { const [, t, u] = k.split(':'); return n.byTopic?.[t]?.[u] || ''; } return n[k] || ''; };
+const fxPatch = (k, v) => { if (k.startsWith('op:')) { const [, t, u] = k.split(':'); return { byTopic: { [t]: { [u]: v } } }; } return { [k]: v }; };
+const FX = { key: null, book: null, draft: '' };
+function fxHtml(el, n) {
+  const k = el.dataset.k;
+  if (FX.key === k && FX.book === S.sel) {
+    if (el.querySelector('.fx-edit')) return;            // 고치는 중이면 그대로 둬요
+    el.innerHTML = `<div class="fx-edit"><textarea>${esc(FX.draft)}</textarea><div class="fx-btns"><button type="button" data-fx="cancel">취소</button><button type="button" class="pri" data-fx="save">저장</button></div></div>`;
+    const ta = el.querySelector('textarea'); grow(ta); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    return;
+  }
+  const v = fxGet(n, k);
+  el.innerHTML = `<button type="button" class="fx-view${v ? '' : ' ph'}" data-fx="open">${v ? esc(v) : esc(el.dataset.ph)}</button>`;
+}
+function renderFx() { const n = S.notes[S.sel] || {}; document.querySelectorAll('#s-notes .fx').forEach(el => fxHtml(el, n)); }
+async function fxSave() {
+  if (!FX.key) return true;
+  const k = FX.key, bid = FX.book, el = document.querySelector(`#s-notes .fx[data-k="${CSS.escape(k)}"] textarea`);
+  const v = (el ? el.value : FX.draft).replace(/\s+$/, '');
+  try {
+    await setDoc(doc(fs, 'users', S.uid, 'notes', bid), { ...fxPatch(k, v), updatedAt: Date.now() }, { merge: true });
+    (S.notes[bid] ??= {}); Object.assign(S.notes[bid], k.startsWith('op:') ? {} : { [k]: v });
+    FX.key = null; return true;
+  } catch (err) { say('저장하지 못했어요. 다시 눌러 주세요.'); return false; }
+}
+$('#s-notes').addEventListener('input', e => { if (e.target.closest('.fx-edit')) FX.draft = e.target.value; });
+$('#s-notes').addEventListener('click', async e => {
+  const b = e.target.closest('[data-fx]'); if (!b) return;
+  const act = b.dataset.fx, k = b.closest('.fx').dataset.k;
+  if (act === 'open') {
+    if (FX.key && FX.key !== k && !(await fxSave())) return;   // 다른 칸을 고치던 중이면 먼저 저장
+    FX.key = k; FX.book = S.sel; FX.draft = fxGet(S.notes[S.sel] || {}, k);
+  } else if (act === 'cancel') { FX.key = null; }
+  else if (act === 'save') { b.disabled = true; if (!(await fxSave())) { b.disabled = false; return; } }
+  renderFx();
 });
 
 function renderTopics(b) {
@@ -304,7 +335,9 @@ function renderTopics(b) {
       ? `<span><button class="lnk" data-save="${esc(t.id)}">저장</button><button class="lnk" data-cancel>취소</button></span>`
       : `<span><button class="lnk" data-edit="${esc(t.id)}">수정</button><button class="lnk" data-del="${esc(t.id)}">${S.delArm === t.id ? '한 번 더 누르면 삭제' : '삭제'}</button></span>`) : '';
     const body = editing ? `<textarea id="editBox">${esc(S.editText ?? t.text)}</textarea>` : `<p>${esc(t.text)}</p>`;
-    return `<article class="card"><div class="who"><span>${esc(S.members[t.uid] || t.name)}${mine ? ' <span class="me">나</span>' : ''}${t.editedAt ? ' <small class="muted">(수정됨)</small>' : ''}</span>${tools}</div>${body}</article>`;
+    const who = S.members[t.uid] || t.name || '멤버', d = new Date(t.createdAt || 0);
+    const when = t.createdAt ? `${d.getMonth() + 1}월 ${d.getDate()}일` : '';
+    return `<article class="card${mine ? ' mine' : ''}"><div class="author"><span class="av" aria-hidden="true">${esc([...who][0] || '?')}</span><span class="an"><b>${esc(who)}</b>${mine ? ' <span class="me">나</span>' : ''}<small>${esc(who)}님이 올린 발제${when ? ' · ' + when : ''}${t.editedAt ? ' · 수정됨' : ''}</small></span></div>${body}${tools ? `<div class="who-tools">${tools}</div>` : ''}</article>`;
   }).join('') : '<p class="muted empty-state"><span aria-hidden="true">☕</span>아직 올라온 발제문이 없어요. 첫 질문을 남겨 보세요.</p>';
 }
 
@@ -509,23 +542,13 @@ $('#topicList').addEventListener('click', async e => {
 let nArm = 0;
 $('#nDel').onclick = async e => {
   if (Date.now() - nArm > 4000) { nArm = Date.now(); e.target.textContent = '한 번 더 누르면 지워져요'; return; }
-  e.target.textContent = '내 기록 지우기'; clearTimeout(nt);
+  e.target.textContent = '이 책의 내 기록 모두 지우기'; FX.key = null;
   try {
-    await setDoc(doc(fs, 'users', S.uid, 'notes', S.sel), { quote: '', others: '', mine: '', updatedAt: Date.now() });
-    ['#nQuote', '#nOthers', '#nMine'].forEach(id => $(id).value = ''); $('#opBox').querySelectorAll('textarea').forEach(el => el.value = ''); growAll(); $('#nState').textContent = '기록을 지웠어요';
+    await setDoc(doc(fs, 'users', S.uid, 'notes', S.sel), { quote: '', others: '', mine: '', byTopic: {}, updatedAt: Date.now() });
+    say('이 책의 내 기록을 지웠어요.');
   } catch (err) { say('지우지 못했어요.'); }
 };
 
-/* ---------- 내 기록 (나만 보기, 자동 저장) ---------- */
-let nt;
-['#nQuote', '#nOthers', '#nMine'].forEach(id => $(id).addEventListener('input', () => {
-  clearTimeout(nt); $('#nState').textContent = '입력 중…';
-  const bookId = S.sel;
-  nt = setTimeout(async () => {
-    try { await setDoc(doc(fs, 'users', S.uid, 'notes', bookId), { quote: $('#nQuote').value, others: $('#nOthers').value, mine: $('#nMine').value, updatedAt: Date.now() }, { merge: true }); $('#nState').textContent = '저장됨'; }
-    catch (err) { $('#nState').textContent = '저장하지 못했어요'; }
-  }, 800);
-}));
 
 </script>
 </body>
