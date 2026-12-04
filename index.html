@@ -43,6 +43,8 @@
 #topicList .who-tools{display:flex;justify-content:flex-end;margin-top:-4px}
 .op-core{padding:10px;border-radius:11px;background:var(--gold)}.op-core>b{color:#513b26!important}.op-core .fx-view{background:var(--paper)}
 .op-etc{padding-top:8px;border-top:1px dashed var(--line)}
+.icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.icon-grid button{font-size:30px;min-height:62px;padding:0;border-radius:14px;background:var(--paper)}.icon-grid button[aria-pressed=true]{background:var(--gold);border-color:var(--brown);box-shadow:0 0 0 2px var(--brown)}#iconState:empty{display:none}
+#topicList .av.icon{font-size:22px;background:var(--wash)}#topicList .mine .av.icon{background:var(--gold)}#iconBtn #myIcon{font-size:15px}
 textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
 @media(max-width:560px){.band{padding-inline:15px}.hero{gap:6px;padding:23px 18px}.hero .bear-art{width:90px}.hero h1{font-size:27px}.hero .muted{font-size:13px}.top{gap:8px}.brand{font-size:15px}.brand-mark{width:32px;height:32px}.top-tools{gap:4px}.top-tools button{padding:5px 7px}.shelf-heading{align-items:flex-start}.shelf-heading h2{font-size:23px}.shelf-actions{width:100%;justify-content:space-between}.shelf{min-height:264px;padding-inline:12px}.spine{width:66px}.bhead{padding:16px}.bhead>.row:last-child{width:100%}.toc{gap:4px}.toc a{font-size:12px;padding:6px 4px;gap:3px}.sec{padding:15px}.sec h3{font-size:22px}.section-icon{width:30px;height:30px;font-size:17px;margin-right:2px}.tag{font-size:10px;padding:4px 6px}.composer{padding:12px}.composer button{font-size:14px}.box .row{font-size:12px}.shelf.list-view{grid-template-columns:1fr 1fr}.shelf.list-view .spine{padding:10px;font-size:14px}.shelf.list-view .empty{grid-column:1/-1}}
 @media(max-width:360px){.hero .bear-art{width:70px}.hero h1{font-size:24px}.shelf.list-view{grid-template-columns:1fr}.toc a{font-size:11px}.section-icon{display:none}}
@@ -71,7 +73,7 @@ textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
  <div class="wrap">
   <header class="top">
    <div class="brand"><span class="brand-mark" aria-hidden="true">🐻</span>우리의 작은 서재</div>
-   <div class="top-tools"><div class="theme-switch" role="group" aria-label="색상 테마"><button type="button" data-theme-choice="green" aria-pressed="true"><span class="dot"></span>숲빛</button><button type="button" data-theme-choice="brown" aria-pressed="false"><span class="dot brown"></span>나무빛</button></div><button id="outBtn">로그아웃</button></div>
+   <div class="top-tools"><div class="theme-switch" role="group" aria-label="색상 테마"><button type="button" data-theme-choice="green" aria-pressed="true"><span class="dot"></span>숲빛</button><button type="button" data-theme-choice="brown" aria-pressed="false"><span class="dot brown"></span>나무빛</button></div><button type="button" id="iconBtn" aria-label="내 동물 아이콘 고르기"><span id="myIcon">🐻</span> 내 아이콘</button><button id="outBtn">로그아웃</button></div>
   </header>
   <div class="hero"><div><div class="eyebrow">The Little Reading Room</div><h1>우리 독서모임 기록집</h1><p class="muted"><b id="meName"></b>님, 오늘도 한 페이지 함께 읽어요.</p><p class="muted hero-members">☕ 함께 읽는 사람들 · <span id="members"></span></p></div><svg class="bear-art" viewBox="0 0 170 154" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g class="bear-line"><path d="M26 129c6-25 28-39 59-39s54 14 60 39l-5 12H30z" class="fur"/><circle cx="45" cy="34" r="18" class="fur"/><circle cx="125" cy="34" r="18" class="fur"/><circle cx="45" cy="34" r="9" class="muzzle"/><circle cx="125" cy="34" r="9" class="muzzle"/><path d="M38 73c0-30 20-48 47-48s47 18 47 48c0 23-20 38-47 38S38 96 38 73Z" class="fur"/><ellipse cx="85" cy="84" rx="22" ry="16" class="muzzle"/><path d="M79 79q6-5 12 0-1 7-6 7t-6-7Z" fill="#64452f"/><path d="M85 86v4m0 0q-4 5-8 1m8-1q4 5 8 1" fill="none"/><circle cx="65" cy="67" r="3" fill="#64452f"/><circle cx="105" cy="67" r="3" fill="#64452f"/><ellipse cx="53" cy="80" rx="7" ry="4" class="blush" stroke="none"/><ellipse cx="117" cy="80" rx="7" ry="4" class="blush" stroke="none"/><path d="M35 105q25-5 50 10 25-15 50-10v37q-25-5-50 9-25-14-50-9Z" class="bookfill"/><path d="M40 102q22-3 45 13 23-16 45-13v32q-23-1-45 13-22-14-45-13Z" class="pagefill"/><path d="M85 115v32M48 113q15 0 29 8m-29 0q15 0 29 8m45-16q-15 0-29 8m29 0q-15 0-29 8" fill="none" stroke-width="1.4"/><ellipse cx="35" cy="126" rx="10" ry="8" class="fur"/><ellipse cx="135" cy="126" rx="10" ry="8" class="fur"/></g><path d="M151 47v12m-6-6h12M18 72v10m-5-5h10" stroke="#d8b878" stroke-width="2" stroke-linecap="round"/></svg></div>
   <div class="shelf-heading"><div><h2>📚 우리의 책장</h2><p class="muted">책을 골라 발제문과 기록을 펼쳐 보세요.</p></div><div class="shelf-actions"><div class="view-switch" role="group" aria-label="책장 보기 방식"><button type="button" data-view="shelf" aria-pressed="true">책장</button><button type="button" data-view="list" aria-pressed="false">목록</button></div><button type="button" id="exportAll">⤓ 전체 기록 파일</button><button type="button" class="pri" id="quickAdd">＋ 책 추가</button></div></div>
@@ -126,6 +128,7 @@ textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
  </div>
 </section>
 <div id="exSheet" class="ex-sheet hide" role="dialog" aria-modal="true" aria-labelledby="exTitle"><div class="ex-card"><b id="exTitle">파일로 저장</b><p class="muted" id="exWhat" style="margin:0"></p><div class="ex-btns"><button type="button" class="pri" data-fmt="doc">Word 파일<small>.doc · 고쳐 쓸 수 있어요</small></button><button type="button" class="pri" data-fmt="pdf">PDF 파일<small>.pdf · 그대로 보관·인쇄</small></button></div><p class="muted" id="exState" style="margin:0"></p><button type="button" id="exClose">닫기</button></div></div>
+<div id="iconSheet" class="ex-sheet hide" role="dialog" aria-modal="true" aria-labelledby="iconTitle"><div class="ex-card"><b id="iconTitle">내 동물 아이콘 고르기</b><p class="muted" style="margin:0">발제문과 의견 정리에 이 아이콘이 내 이름 옆에 보여요.</p><div class="icon-grid" id="iconGrid"></div><p class="muted" id="iconState" style="margin:0"></p><button type="button" id="iconClose">닫기</button></div></div>
 <footer class="footer-note"><p>🐻 &nbsp; 책을 읽고, 마음을 나누는 시간.</p><p class="eyebrow">The Little Reading Room</p><button type="button" id="backTop">↑ 책장으로</button></footer>
 </div>
 <script>
@@ -239,7 +242,7 @@ async function start(u) {
     S.uid = u.uid; S.name = m.data().name;
     $('#login').classList.add('hide'); $('#app').classList.remove('hide');
     $('#meName').textContent = S.name;
-    unsubs.push(onSnapshot(collection(fs, 'members'), s => { S.members = {}; s.forEach(d => S.members[d.id] = d.data().name); $('#members').textContent = Object.values(S.members).join(', '); renderBook(); }));
+    unsubs.push(onSnapshot(collection(fs, 'members'), s => { S.members = {}; S.icons = {}; s.forEach(d => { S.members[d.id] = d.data().name; if (d.data().icon) S.icons[d.id] = d.data().icon; }); $('#members').textContent = Object.entries(S.members).map(([id, n]) => (S.icons[id] ? S.icons[id] + ' ' : '') + n).join(', '); $('#myIcon').textContent = S.icons[S.uid] || '🐻'; renderBook(); }));
     unsubs.push(onSnapshot(collection(fs, 'books'), s => {
       S.books = s.docs.map(d => ({ id: d.id, ...d.data() }));
       if (!S.sel || !S.books.some(b => b.id === S.sel)) { const n = S.books.find(b => b.status === 'next') || S.books[S.books.length - 1]; S.sel = n?.id || null; }
@@ -284,10 +287,10 @@ const bookTopics = b => S.topics.filter(t => t.bookId === b.id).sort((a, c) => (
 let opKey = '';
 function renderOpinions(b, n) {
   const box = $('#opBox'), tp = bookTopics(b), ms = memberOrder(), op = n.byTopic || {};
-  const key = b.id + '|' + tp.map(t => t.id + ':' + t.text).join(',') + '|' + ms.map(m => m.join(':')).join(',');
+  const key = b.id + '|' + tp.map(t => t.id + ':' + t.text).join(',') + '|' + ms.map(m => m.join(':') + (S.icons?.[m[0]] || '')).join(',');
   if (key !== opKey) {
     opKey = key;
-    box.innerHTML = tp.length ? tp.map((t, i) => `<div class="op"><p class="op-q"><small>발제 ${i + 1} · ${esc(S.members[t.uid] || t.name)}</small>${esc(t.text)}</p><div class="op-m op-core"><b>핵심 주제</b><div class="fx" data-k="op:${esc(t.id)}:_core" data-ph="이 발제에서 나온 핵심 주제 적기"></div></div>${ms.map(([uid, name]) => `<div class="op-m"><b>${esc(name)}${uid === S.uid ? ' (나)' : ''}</b><div class="fx" data-k="op:${esc(t.id)}:${esc(uid)}" data-ph="${esc(name)}의 의견 적기"></div></div>`).join('')}<div class="op-m op-etc"><b>기타</b><div class="fx" data-k="op:${esc(t.id)}:_etc" data-ph="그 밖에 이 발제에서 나온 이야기"></div></div></div>`).join('')
+    box.innerHTML = tp.length ? tp.map((t, i) => `<div class="op"><p class="op-q"><small>발제 ${i + 1} · ${esc(S.members[t.uid] || t.name)}</small>${esc(t.text)}</p><div class="op-m op-core"><b>핵심 주제</b><div class="fx" data-k="op:${esc(t.id)}:_core" data-ph="이 발제에서 나온 핵심 주제 적기"></div></div>${ms.map(([uid, name]) => `<div class="op-m"><b>${S.icons?.[uid] ? esc(S.icons[uid]) + ' ' : ''}${esc(name)}${uid === S.uid ? ' (나)' : ''}</b><div class="fx" data-k="op:${esc(t.id)}:${esc(uid)}" data-ph="${esc(name)}의 의견 적기"></div></div>`).join('')}<div class="op-m op-etc"><b>기타</b><div class="fx" data-k="op:${esc(t.id)}:_etc" data-ph="그 밖에 이 발제에서 나온 이야기"></div></div></div>`).join('')
       : '<p class="muted empty-state">발제문이 올라오면 여기에서 발제별로 의견을 정리할 수 있어요.</p>';
   }
 }
@@ -339,7 +342,7 @@ function renderTopics(b) {
     const body = editing ? `<textarea id="editBox">${esc(S.editText ?? t.text)}</textarea>` : `<p>${esc(t.text)}</p>`;
     const who = S.members[t.uid] || t.name || '멤버', d = new Date(t.createdAt || 0);
     const when = t.createdAt ? `${d.getMonth() + 1}월 ${d.getDate()}일` : '';
-    return `<article class="card${mine ? ' mine' : ''}"><div class="author"><span class="av" aria-hidden="true">${esc([...who][0] || '?')}</span><span class="an"><b>${esc(who)}</b>${mine ? ' <span class="me">나</span>' : ''}<small>${esc(who)}님이 올린 발제${when ? ' · ' + when : ''}${t.editedAt ? ' · 수정됨' : ''}</small></span></div>${body}${tools ? `<div class="who-tools">${tools}</div>` : ''}</article>`;
+    return `<article class="card${mine ? ' mine' : ''}"><div class="author">${S.icons?.[t.uid] ? `<span class="av icon" aria-hidden="true">${esc(S.icons[t.uid])}</span>` : `<span class="av" aria-hidden="true">${esc([...who][0] || '?')}</span>`}<span class="an"><b>${esc(who)}</b>${mine ? ' <span class="me">나</span>' : ''}<small>${esc(who)}님이 올린 발제${when ? ' · ' + when : ''}${t.editedAt ? ' · 수정됨' : ''}</small></span></div>${body}${tools ? `<div class="who-tools">${tools}</div>` : ''}</article>`;
   }).join('') : '<p class="muted empty-state"><span aria-hidden="true">☕</span>아직 올라온 발제문이 없어요. 첫 질문을 남겨 보세요.</p>';
 }
 
@@ -420,6 +423,24 @@ $('#topicSave').onclick = async () => {
   catch (err) { say('올리지 못했어요: ' + err.code); }
 };
 const curBook = () => S.books.find(x => x.id === S.sel);
+
+/* ---------- 내 동물 아이콘 ---------- */
+const ANIMALS = ['🐻','🐰','🦊','🐱','🐶','🐼','🐨','🐯','🦁','🐸','🐧','🦉','🐹','🦔','🐿️','🐳','🦌','🐢','🐥','🦝'];
+function openIcons() {
+  const mine = S.icons?.[S.uid];
+  $('#iconGrid').innerHTML = ANIMALS.map(a => `<button type="button" data-icon="${a}" aria-pressed="${a === mine}">${a}</button>`).join('');
+  $('#iconState').textContent = ''; $('#iconSheet').classList.remove('hide');
+}
+$('#iconBtn').onclick = openIcons;
+$('#iconClose').onclick = () => $('#iconSheet').classList.add('hide');
+$('#iconSheet').addEventListener('click', async e => {
+  if (e.target.id === 'iconSheet') return $('#iconSheet').classList.add('hide');
+  const b = e.target.closest('[data-icon]'); if (!b) return;
+  try {
+    await updateDoc(doc(fs, 'members', S.uid), { icon: b.dataset.icon });
+    $('#iconSheet').classList.add('hide');
+  } catch (err) { $('#iconState').textContent = '저장하지 못했어요. Firebase 규칙을 새로 게시했는지 확인해 주세요.'; }
+});
 
 /* ---------- 파일로 내보내기 (Word에서 열리는 .doc) ---------- */
 const para = t => esc(t).replace(/\n/g, '<br>');
