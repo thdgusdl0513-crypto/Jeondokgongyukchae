@@ -82,13 +82,8 @@ label{display:block}
  <div class="wrap">
   <div class="top">
    <div><h1>우리 독서모임 기록집</h1><p class="muted" style="margin:6px 0 0"><b id="meName"></b>님으로 들어왔어요 · 멤버: <span id="members"></span></p></div>
-   <div class="row"><button id="setBtn">AI 설정</button><button id="outBtn">로그아웃</button></div>
+   <div class="row"><button id="outBtn">로그아웃</button></div>
   </div>
-  <form id="setForm" class="panel hide">
-   <label>Gemini API 키 (나만 볼 수 있게 저장돼요)<input id="gKey" type="password" autocomplete="off"></label>
-   <label>모델 이름<input id="gModel" placeholder="gemini-3.8-flash"></label>
-   <div class="row" style="grid-column:1/-1"><button class="pri" type="submit">저장</button><span class="muted">키는 aistudio.google.com 에서 무료로 받을 수 있어요.</span></div>
-  </form>
   <div class="shelf" id="shelf"><span class="empty">불러오는 중…</span></div>
   <form id="addForm" class="panel hide">
    <label>책 제목<input name="title" required maxlength="80"></label>
@@ -144,12 +139,12 @@ label{display:block}
 <script type="module">
 // ▼▼▼ Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹)에서 복사한 값으로 바꿔 주세요 ▼▼▼
 const firebaseConfig = {
-  apiKey: "여기에-apiKey",
-  authDomain: "프로젝트ID.firebaseapp.com",
-  projectId: "프로젝트ID",
-  storageBucket: "프로젝트ID.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:0000000000"
+  apiKey: "AIzaSyA_aYJk39jVJ3ANsMiK0ABFTMwhenEL2xM",
+  authDomain: "jeondokgongyukchae.firebaseapp.com",
+  projectId: "jeondokgongyukchae",
+  storageBucket: "jeondokgongyukchae.firebasestorage.app",
+  messagingSenderId: "613338283533",
+  appId: "1:613338283533:web:9b6eee88a829a013ec1f44"
 };
 // ▲▲▲ 여기까지 ▲▲▲
 
@@ -207,9 +202,6 @@ async function start(u) {
     S.uid = u.uid; S.name = m.data().name;
     $('#login').classList.add('hide'); $('#app').classList.remove('hide');
     $('#meName').textContent = S.name;
-    const st = await getDoc(doc(fs, 'users', u.uid, 'private', 'settings')).catch(() => null);
-    S.set = st?.exists() ? st.data() : {};
-    $('#gKey').value = S.set.geminiKey || ''; $('#gModel').value = S.set.model || '';
     unsubs.push(onSnapshot(collection(fs, 'members'), s => { S.members = {}; s.forEach(d => S.members[d.id] = d.data().name); $('#members').textContent = Object.values(S.members).join(', '); }));
     unsubs.push(onSnapshot(collection(fs, 'books'), s => {
       S.books = s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -225,15 +217,6 @@ function stop() {
   Object.assign(S, { uid: null, name: '', books: [], topics: [], notes: {}, sel: null, set: {} });
   $('#app').classList.add('hide'); $('#login').classList.remove('hide'); $('#lPw').value = '';
 }
-
-/* ---------- 설정 ---------- */
-$('#setBtn').onclick = () => $('#setForm').classList.toggle('hide');
-$('#setForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  S.set = { geminiKey: $('#gKey').value.trim(), model: $('#gModel').value.trim() };
-  await setDoc(doc(fs, 'users', S.uid, 'private', 'settings'), S.set);
-  $('#setForm').classList.add('hide'); say('AI 설정을 저장했어요.');
-});
 
 /* ---------- 화면 그리기 ---------- */
 function render() { renderShelf(); renderBook(); }
@@ -314,18 +297,17 @@ let nt;
   }, 800);
 }));
 
-/* ---------- Gemini ---------- */
+/* ---------- AI (Vercel 서버 함수 /api/ai 를 거쳐 Gemini 호출, 키는 서버에만 있어요) ---------- */
 async function gemini(prompt) {
-  if (!S.set.geminiKey) { $('#setForm').classList.remove('hide'); throw new Error('먼저 ‘AI 설정’에서 Gemini API 키를 넣어 주세요.'); }
-  const model = S.set.model || 'gemini-3.8-flash';
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': S.set.geminiKey },
-    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+  const token = await auth.currentUser.getIdToken();
+  const r = await fetch('/api/ai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+    body: JSON.stringify({ prompt })
   });
-  const j = await r.json();
-  if (!r.ok) throw new Error(j.error?.message || 'AI 호출 실패');
-  const txt = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '{}';
-  return JSON.parse(txt.replace(/^```json|```$/g, '').trim());
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'AI 호출에 실패했어요.');
+  return j.result;
 }
 $('#aiRun').onclick = async () => {
   const b = S.books.find(x => x.id === S.sel); if (!b) return;
