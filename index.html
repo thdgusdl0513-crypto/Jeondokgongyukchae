@@ -41,6 +41,8 @@
 #topicList .av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 16px "Gowun Batang",serif;flex:none}
 #topicList .mine .av{background:var(--gold);color:#513b26}#topicList .an{display:grid;line-height:1.35}#topicList .an b{font-size:16px;color:var(--plum)}#topicList .an small{font-size:12px;color:var(--soft)}
 #topicList .who-tools{display:flex;justify-content:flex-end;margin-top:-4px}
+.op-core{padding:10px;border-radius:11px;background:var(--gold)}.op-core>b{color:#513b26!important}.op-core .fx-view{background:var(--paper)}
+.op-etc{padding-top:8px;border-top:1px dashed var(--line)}
 textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
 @media(max-width:560px){.band{padding-inline:15px}.hero{gap:6px;padding:23px 18px}.hero .bear-art{width:90px}.hero h1{font-size:27px}.hero .muted{font-size:13px}.top{gap:8px}.brand{font-size:15px}.brand-mark{width:32px;height:32px}.top-tools{gap:4px}.top-tools button{padding:5px 7px}.shelf-heading{align-items:flex-start}.shelf-heading h2{font-size:23px}.shelf-actions{width:100%;justify-content:space-between}.shelf{min-height:264px;padding-inline:12px}.spine{width:66px}.bhead{padding:16px}.bhead>.row:last-child{width:100%}.toc{gap:4px}.toc a{font-size:12px;padding:6px 4px;gap:3px}.sec{padding:15px}.sec h3{font-size:22px}.section-icon{width:30px;height:30px;font-size:17px;margin-right:2px}.tag{font-size:10px;padding:4px 6px}.composer{padding:12px}.composer button{font-size:14px}.box .row{font-size:12px}.shelf.list-view{grid-template-columns:1fr 1fr}.shelf.list-view .spine{padding:10px;font-size:14px}.shelf.list-view .empty{grid-column:1/-1}}
 @media(max-width:360px){.hero .bear-art{width:70px}.hero h1{font-size:24px}.shelf.list-view{grid-template-columns:1fr}.toc a{font-size:11px}.section-icon{display:none}}
@@ -114,7 +116,7 @@ textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
    <p class="muted">모임에서 들은 이야기와 내 생각을 남겨요. 다른 멤버는 볼 수 없어요. 글을 누르면 고칠 수 있고, ‘저장’을 누르면 그대로 고정돼요.</p>
    <div class="composer">
     <div class="fx-l"><b>인상 깊은 구절</b><div class="fx" data-k="quote" data-ph="책에서 마음에 남은 한 줄"></div></div>
-    <div class="opwrap"><b class="op-title">발제별 의견 정리</b><p class="muted" style="margin:2px 0 0">발제마다 각 사람이 한 이야기를 적어요. 나만 볼 수 있어요.</p><div id="opBox"></div></div>
+    <div class="opwrap"><b class="op-title">발제별 의견 정리</b><p class="muted" style="margin:2px 0 0">발제마다 핵심 주제, 각 사람의 의견, 기타 이야기를 적어요. 나만 볼 수 있어요.</p><div id="opBox"></div></div>
     <div class="fx-l"><b>그 밖에 나온 이야기</b><div class="fx" data-k="others" data-ph="발제 밖에서 오간 이야기, 분위기 등"></div></div>
     <div class="fx-l"><b>내 생각 · 달라진 점</b><div class="fx" data-k="mine" data-ph="모임 전후로 내 생각이 어떻게 움직였나요?"></div></div>
     <div class="row" style="justify-content:flex-end"><button class="lnk" id="nDel">이 책의 내 기록 모두 지우기</button></div>
@@ -285,7 +287,7 @@ function renderOpinions(b, n) {
   const key = b.id + '|' + tp.map(t => t.id + ':' + t.text).join(',') + '|' + ms.map(m => m.join(':')).join(',');
   if (key !== opKey) {
     opKey = key;
-    box.innerHTML = tp.length ? tp.map((t, i) => `<div class="op"><p class="op-q"><small>발제 ${i + 1} · ${esc(S.members[t.uid] || t.name)}</small>${esc(t.text)}</p>${ms.map(([uid, name]) => `<div class="op-m"><b>${esc(name)}${uid === S.uid ? ' (나)' : ''}</b><div class="fx" data-k="op:${esc(t.id)}:${esc(uid)}" data-ph="${esc(name)}의 의견 적기"></div></div>`).join('')}</div>`).join('')
+    box.innerHTML = tp.length ? tp.map((t, i) => `<div class="op"><p class="op-q"><small>발제 ${i + 1} · ${esc(S.members[t.uid] || t.name)}</small>${esc(t.text)}</p><div class="op-m op-core"><b>핵심 주제</b><div class="fx" data-k="op:${esc(t.id)}:_core" data-ph="이 발제에서 나온 핵심 주제 적기"></div></div>${ms.map(([uid, name]) => `<div class="op-m"><b>${esc(name)}${uid === S.uid ? ' (나)' : ''}</b><div class="fx" data-k="op:${esc(t.id)}:${esc(uid)}" data-ph="${esc(name)}의 의견 적기"></div></div>`).join('')}<div class="op-m op-etc"><b>기타</b><div class="fx" data-k="op:${esc(t.id)}:_etc" data-ph="그 밖에 이 발제에서 나온 이야기"></div></div></div>`).join('')
       : '<p class="muted empty-state">발제문이 올라오면 여기에서 발제별로 의견을 정리할 수 있어요.</p>';
   }
 }
@@ -427,8 +429,10 @@ function bookHtml(b) {
   let h = `<h1>《${esc(b.title)}》</h1><p class="meta">${esc(meta)}</p>`;
   h += '<h2>발제문과 의견</h2>';
   h += tp.length ? tp.map((t, i) => {
-    const rows = ms.map(([uid, name]) => [name + (uid === S.uid ? ' (나)' : ''), op[t.id]?.[uid] || '']).filter(r => r[1].trim());
+    const rows = [...ms.map(([uid, name]) => [name + (uid === S.uid ? ' (나)' : ''), op[t.id]?.[uid] || '']), ['기타', op[t.id]?._etc || '']].filter(r => r[1].trim());
+    const core = op[t.id]?._core || '';
     return `<h3>발제 ${i + 1}. <span class="by">${esc(S.members[t.uid] || t.name)}</span></h3><p class="q">${para(t.text)}</p>` +
+      (core.trim() ? `<p class="core"><b>핵심 주제</b> ${para(core)}</p>` : '') +
       (rows.length ? `<table>${rows.map(([nm, v]) => `<tr><th>${esc(nm)}</th><td>${para(v)}</td></tr>`).join('')}</table>` : '<p class="empty">정리한 의견 없음</p>');
   }).join('') : '<p class="empty">발제문 없음</p>';
   h += '<h2>내 기록</h2>';
@@ -444,7 +448,7 @@ h1{font-size:20pt;color:#284b3b;margin:0 0 4pt}h2{font-size:14pt;color:#765139;b
 h3{font-size:12pt;color:#284b3b;margin:12pt 0 4pt}.by{font-weight:normal;color:#765139;font-size:10pt}.meta{color:#75675a;margin:0 0 6pt}
 .q{background:#f2efe6;padding:6pt 9pt;margin:0 0 6pt}.quote{font-style:italic;border-left:3pt solid #b18b4b;padding-left:8pt}
 table{border-collapse:collapse;width:100%;margin:0 0 6pt}th,td{border:1px solid #ded2c0;padding:5pt 8pt;vertical-align:top;text-align:left}th{width:20%;background:#e8ede4;color:#284b3b;white-space:nowrap}
-.empty{color:#9a8f80}.cover{page-break-after:always}.pb{page-break-before:always}
+.core{background:#f5ecd6;padding:5pt 9pt;margin:0 0 6pt}.empty{color:#9a8f80}.cover{page-break-after:always}.pb{page-break-before:always}
 </style></head><body>${body}</body></html>`;
 }
 // 휴대폰에서는 공유 창(파일에 저장·카톡 등), 컴퓨터에서는 바로 다운로드
@@ -471,7 +475,7 @@ const PDF_CSS = `#pdfDoc{width:718px;padding:0;background:#fff;color:#2b241d;fon
 #pdfDoc h3{font-size:15px;color:#284b3b;margin:16px 0 6px}#pdfDoc .by{font-weight:400;color:#765139;font-size:12px}#pdfDoc .meta{color:#75675a;margin:0 0 8px}#pdfDoc p{margin:0 0 8px}
 #pdfDoc .q{background:#f2efe6;padding:8px 12px;border-radius:6px}#pdfDoc .quote{font-family:"Gowun Batang",serif;border-left:3px solid #b18b4b;padding-left:10px}
 #pdfDoc table{border-collapse:collapse;width:100%;margin:0 0 8px}#pdfDoc th,#pdfDoc td{border:1px solid #ded2c0;padding:7px 10px;vertical-align:top;text-align:left}#pdfDoc th{width:22%;background:#e8ede4;color:#284b3b;white-space:nowrap}
-#pdfDoc tr,#pdfDoc .q,#pdfDoc h3{page-break-inside:avoid}#pdfDoc .empty{color:#9a8f80}`;
+#pdfDoc tr,#pdfDoc .q,#pdfDoc h3{page-break-inside:avoid}#pdfDoc .empty{color:#9a8f80}#pdfDoc .core{background:#f5ecd6;padding:7px 12px;border-radius:6px}`;
 async function savePdf(base, body) {
   const html2pdf = await loadPdfLib();
   await document.fonts?.ready;
