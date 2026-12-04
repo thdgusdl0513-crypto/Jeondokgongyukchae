@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>독서모임 기록집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16111a);--ink:light-dark(#241a2b,#efe8f2);--soft:light-dark(#6d6075,#b3a6ba);--plum:light-dark(#3b1f4a,#d9b8ec);--gold:#f2b705;--line:light-dark(#e7e1ea,#2f2636);--card:light-dark(#faf8fb,#1f1824);--wood:light-dark(#3b1f4a,#2a1b33)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.15;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px;cursor:pointer}
+button.pri{background:var(--plum);color:var(--bg);border-color:var(--plum);font-weight:700}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.spine:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+label{display:block}
+.muted{color:var(--soft);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hide{display:none!important}
+.tag{display:inline-block;font:700 12px "Noto Sans KR";padding:2px 9px;border-radius:99px;vertical-align:middle;margin-left:8px}
+.tag.pub{background:var(--gold);color:#241a2b}.tag.pri{background:var(--plum);color:var(--bg)}
+/* 로그인 */
+#login{min-height:100vh;display:grid;place-items:center}
+.box{width:min(420px,100%);padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--card);display:grid;gap:12px}
+.box h1{font-size:34px;color:var(--plum)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg button.on{background:var(--plum);color:var(--bg)}
+/* 책장 */
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(30px,5vw,46px);color:var(--plum)}
+.shelf{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding:18px 16px 0;min-height:250px;border-bottom:16px solid var(--wood);border-radius:4px;background:linear-gradient(var(--card),var(--bg))}
+.spine{flex:none;width:58px;border:0;border-radius:4px 4px 0 0;color:#fff;writing-mode:vertical-rl;padding:14px 0;font-family:"Gowun Batang",serif;font-weight:700;font-size:17px;cursor:pointer;box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.2);transition:transform .25s;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow:hidden}
+.spine small{font:500 12px "Noto Sans KR",sans-serif;opacity:.85}
+.spine.on{transform:translateY(-16px)}
+.spine.next::after{content:"다음 책";writing-mode:horizontal-tb;font:700 11px "Noto Sans KR";background:var(--gold);color:#241a2b;padding:2px 4px;border-radius:4px}
+.addspine{flex:none;width:58px;height:150px;border:2px dashed var(--line);border-bottom:0;border-radius:4px 4px 0 0;color:var(--soft);font-size:28px}
+.empty{align-self:center;color:var(--soft);padding:0 10px 30px}
+.panel{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+/* 책 */
+.bhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:start;padding-bottom:18px;border-bottom:2px solid var(--plum)}
+.bhead h2{font-size:clamp(28px,4vw,40px)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}.toc a{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.sec{padding-top:34px}.sec h3{font-size:26px;margin-bottom:6px;color:var(--plum)}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .who{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card p{margin:0;white-space:pre-wrap}
+.me{font-size:12px;background:var(--gold);color:#241a2b;padding:1px 8px;border-radius:99px}
+.lnk{background:none;border:0;padding:0 4px;min-height:32px;color:var(--soft);font-size:14px;text-decoration:underline}
+.composer{display:grid;gap:10px;margin-top:14px;padding:16px;border-radius:14px;border:1px dashed var(--plum)}
+.ai{margin-top:16px;display:grid;gap:14px}
+.ai .sum{font-family:"Gowun Batang",serif;font-size:19px;line-height:1.7;padding:18px 20px;background:var(--card);border-radius:14px;border-left:5px solid var(--plum);margin:0}
+.ai h4{margin:6px 0 0;font-size:16px}.ai ul{margin:0;padding-left:20px}.ai li{margin:4px 0}
+.carry{padding:16px 18px;border-radius:14px;background:var(--gold);color:#241a2b;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 로그인 화면 -->
+<section id="login" class="band">
+ <form class="box" id="loginForm">
+  <h1>독서모임 기록집</h1>
+  <p class="muted" style="margin:0">발제문은 함께 보고, 내 기록과 생각 정리는 나만 봐요.</p>
+  <div class="seg"><button type="button" class="on" data-mode="in">로그인</button><button type="button" data-mode="up">처음 가입</button></div>
+  <label>이름<input id="lName" required maxlength="12" autocomplete="username" placeholder="예: 송현"></label>
+  <label>비밀번호 (6자 이상)<input id="lPw" type="password" required minlength="6" autocomplete="current-password"></label>
+  <label id="codeWrap" class="hide">모임 코드 (모임장에게 받은 코드)<input id="lCode" autocomplete="off"></label>
+  <button class="pri" type="submit" id="lBtn">들어가기</button>
+  <p class="muted" id="lMsg" role="status" style="margin:0"></p>
+ </form>
+</section>
+
+<!-- 메인 -->
+<div id="app" class="hide">
+<section class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="top">
+   <div><h1>우리 독서모임 기록집</h1><p class="muted" style="margin:6px 0 0"><b id="meName"></b>님으로 들어왔어요 · 멤버: <span id="members"></span></p></div>
+   <div class="row"><button id="setBtn">AI 설정</button><button id="outBtn">로그아웃</button></div>
+  </div>
+  <form id="setForm" class="panel hide">
+   <label>Gemini API 키 (나만 볼 수 있게 저장돼요)<input id="gKey" type="password" autocomplete="off"></label>
+   <label>모델 이름<input id="gModel" placeholder="gemini-3.8-flash"></label>
+   <div class="row" style="grid-column:1/-1"><button class="pri" type="submit">저장</button><span class="muted">키는 aistudio.google.com 에서 무료로 받을 수 있어요.</span></div>
+  </form>
+  <div class="shelf" id="shelf"><span class="empty">불러오는 중…</span></div>
+  <form id="addForm" class="panel hide">
+   <label>책 제목<input name="title" required maxlength="80"></label>
+   <label>지은이<input name="author" maxlength="40"></label>
+   <label>모임 날짜<input name="date" type="date"></label>
+   <label>구분<select name="status"><option value="next">다음 책 (발제 준비)</option><option value="done">함께 읽은 책</option></select></label>
+   <div class="row" style="grid-column:1/-1"><button class="pri" type="submit">책장에 꽂기</button><button type="button" id="addCancel">취소</button></div>
+  </form>
+  <p id="status" class="muted" role="status"></p>
+ </div>
+</section>
+
+<section class="band hide" id="book">
+ <div class="wrap">
+  <div class="bhead">
+   <div><h2 id="bTitle"></h2><p class="muted" id="bMeta" style="margin:6px 0 0"></p></div>
+   <div class="row"><button id="bToggle"></button><button id="bDelete" class="lnk">책 삭제</button></div>
+  </div>
+  <nav class="toc"><a href="#s-topics">발제문</a><a href="#s-notes">내 기록</a><a href="#s-ai">종합 · 생각 확장</a></nav>
+
+  <div class="sec" id="s-topics">
+   <h3>발제문<span class="tag pub">모두 공유</span></h3>
+   <p class="muted">모임 전에 각자 가져갈 질문을 올려 두세요. 네 사람 모두 볼 수 있어요.</p>
+   <div class="cards" id="topicList"></div>
+   <div class="composer">
+    <label>내 발제문<textarea id="topicText" placeholder="예: 주인공이 끝내 떠나지 않은 이유는 두려움일까, 책임일까?"></textarea></label>
+    <div class="row"><button class="pri" id="topicSave">발제문 올리기</button><button id="topicIdea">발제 아이디어 받기</button></div>
+    <div id="ideaBox"></div>
+   </div>
+  </div>
+
+  <div class="sec" id="s-notes">
+   <h3>내 기록<span class="tag pri">나만 보기</span></h3>
+   <p class="muted">모임에서 들은 이야기와 내 생각을 남겨요. 다른 멤버는 볼 수 없어요. 입력하면 자동 저장돼요.</p>
+   <div class="composer">
+    <label>인상 깊은 구절<input id="nQuote" placeholder="책에서 마음에 남은 한 줄"></label>
+    <label>다른 멤버들의 생각 · 의견 (모임에서 들은 것)<textarea id="nOthers" placeholder="예: 유정 - 주인공이 이기적이라고 봄 / ○○ - 시대 배경 때문이라고 함"></textarea></label>
+    <label>내 생각 · 달라진 점<textarea id="nMine" placeholder="모임 전후로 내 생각이 어떻게 움직였나요?"></textarea></label>
+    <p class="muted" id="nState" style="margin:0"></p>
+   </div>
+  </div>
+
+  <div class="sec" id="s-ai">
+   <h3>종합 · 생각 확장<span class="tag pri">나만 보기</span></h3>
+   <p class="muted">모두의 발제문과 내 기록을 모아 공통점과 갈린 지점을 정리하고, 내가 다음에 뻗어나갈 생각을 제안해요.</p>
+   <div class="row" style="margin-top:12px"><button class="pri" id="aiRun">기록 종합하기</button><span class="muted" id="aiState"></span></div>
+   <div id="aiOut"></div>
+  </div>
+ </div>
+</section>
+</div>
+
+<script type="module">
+// ▼▼▼ Firebase 콘솔 > 프로젝트 설정 > 내 앱(웹)에서 복사한 값으로 바꿔 주세요 ▼▼▼
+const firebaseConfig = {
+  apiKey: "여기에-apiKey",
+  authDomain: "프로젝트ID.firebaseapp.com",
+  projectId: "프로젝트ID",
+  storageBucket: "프로젝트ID.appspot.com",
+  messagingSenderId: "000000000000",
+  appId: "1:000000000000:web:0000000000"
+};
+// ▲▲▲ 여기까지 ▲▲▲
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp(firebaseConfig), auth = getAuth(app), fs = getFirestore(app);
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS = ['#3b1f4a','#7a2e4d','#1f4e5f','#5a3e85','#8a4b1f','#2d5a3d','#4a2f6b','#a33b3b'];
+const tone = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+// 한글 이름을 Firebase가 받는 이메일 형식으로 바꿔요 (실제 메일은 쓰지 않아요)
+const toEmail = n => 'm' + [...new TextEncoder().encode(n.trim())].map(b => b.toString(16).padStart(2, '0')).join('') + '@bookclub.app';
+const say = t => $('#status').textContent = t;
+
+const S = { uid: null, name: '', members: {}, books: [], topics: [], notes: {}, sel: null, set: {} };
+let unsubs = [];
+
+/* ---------- 로그인 ---------- */
+let mode = 'in';
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+  $('#codeWrap').classList.toggle('hide', mode !== 'up');
+  $('#lCode').required = mode === 'up';
+  $('#lBtn').textContent = mode === 'up' ? '가입하고 들어가기' : '들어가기';
+});
+const errMsg = e => ({ 'auth/invalid-credential': '이름이나 비밀번호가 맞지 않아요.', 'auth/wrong-password': '비밀번호가 맞지 않아요.', 'auth/user-not-found': '가입된 이름이 없어요. ‘처음 가입’을 눌러 주세요.', 'auth/email-already-in-use': '이미 가입된 이름이에요. 로그인해 주세요.', 'auth/weak-password': '비밀번호는 6자 이상이어야 해요.', 'auth/too-many-requests': '시도가 많아요. 잠시 후 다시 해 주세요.' }[e.code] || ('문제가 생겼어요: ' + (e.code || e.message)));
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('#lName').value.trim(), pw = $('#lPw').value, btn = $('#lBtn');
+  btn.disabled = true; $('#lMsg').textContent = '확인 중…';
+  try {
+    if (mode === 'up') {
+      const cred = await createUserWithEmailAndPassword(auth, toEmail(name), pw);
+      try { await setDoc(doc(fs, 'members', cred.user.uid), { name, code: $('#lCode').value.trim(), createdAt: Date.now() }); }
+      catch (err) { await cred.user.delete().catch(() => {}); throw { code: 'x', message: '모임 코드가 맞지 않아요.' }; }
+      await start(cred.user);
+    } else await signInWithEmailAndPassword(auth, toEmail(name), pw);
+  } catch (err) { $('#lMsg').textContent = err.code === 'x' ? err.message : errMsg(err); }
+  btn.disabled = false;
+});
+$('#outBtn').onclick = () => signOut(auth);
+
+let starting = false;
+onAuthStateChanged(auth, u => { if (u) start(u); else stop(); });
+async function start(u) {
+  if (starting || S.uid === u.uid) return; starting = true;
+  try {
+    const m = await getDoc(doc(fs, 'members', u.uid)).catch(() => null);
+    if (!m || !m.exists()) { starting = false; if (mode !== 'up') { $('#lMsg').textContent = '모임 멤버로 등록되지 않은 계정이에요.'; signOut(auth); } return; }
+    S.uid = u.uid; S.name = m.data().name;
+    $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+    $('#meName').textContent = S.name;
+    const st = await getDoc(doc(fs, 'users', u.uid, 'private', 'settings')).catch(() => null);
+    S.set = st?.exists() ? st.data() : {};
+    $('#gKey').value = S.set.geminiKey || ''; $('#gModel').value = S.set.model || '';
+    unsubs.push(onSnapshot(collection(fs, 'members'), s => { S.members = {}; s.forEach(d => S.members[d.id] = d.data().name); $('#members').textContent = Object.values(S.members).join(', '); }));
+    unsubs.push(onSnapshot(collection(fs, 'books'), s => {
+      S.books = s.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (!S.sel || !S.books.some(b => b.id === S.sel)) { const n = S.books.find(b => b.status === 'next') || S.books[S.books.length - 1]; S.sel = n?.id || null; }
+      render();
+    }, e => say('책장을 불러오지 못했어요: ' + e.code)));
+    unsubs.push(onSnapshot(collection(fs, 'topics'), s => { S.topics = s.docs.map(d => ({ id: d.id, ...d.data() })); renderBook(); }));
+    unsubs.push(onSnapshot(collection(fs, 'users', u.uid, 'notes'), s => { S.notes = {}; s.forEach(d => S.notes[d.id] = d.data()); renderBook(); }));
+  } finally { starting = false; }
+}
+function stop() {
+  unsubs.forEach(f => f()); unsubs = [];
+  Object.assign(S, { uid: null, name: '', books: [], topics: [], notes: {}, sel: null, set: {} });
+  $('#app').classList.add('hide'); $('#login').classList.remove('hide'); $('#lPw').value = '';
+}
+
+/* ---------- 설정 ---------- */
+$('#setBtn').onclick = () => $('#setForm').classList.toggle('hide');
+$('#setForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  S.set = { geminiKey: $('#gKey').value.trim(), model: $('#gModel').value.trim() };
+  await setDoc(doc(fs, 'users', S.uid, 'private', 'settings'), S.set);
+  $('#setForm').classList.add('hide'); say('AI 설정을 저장했어요.');
+});
+
+/* ---------- 화면 그리기 ---------- */
+function render() { renderShelf(); renderBook(); }
+function renderShelf() {
+  const list = [...S.books].sort((a, b) => (a.status === 'next') - (b.status === 'next') || String(a.date || '').localeCompare(String(b.date || '')));
+  $('#shelf').innerHTML = list.map(b => `<button class="spine${b.id === S.sel ? ' on' : ''}${b.status === 'next' ? ' next' : ''}" data-id="${esc(b.id)}" style="background:${tone(b.title || '')};height:${170 + ((b.title || '').length * 7) % 60}px" aria-label="${esc(b.title)}"><span>${esc(b.title)}</span><small>${esc(b.author || '')}</small></button>`).join('')
+    + (list.length ? '' : '<span class="empty">아직 꽂힌 책이 없어요. 첫 책을 꽂아 보세요 →</span>')
+    + '<button class="addspine" id="addOpen" aria-label="책 추가">+</button>';
+}
+function renderBook() {
+  const b = S.books.find(x => x.id === S.sel);
+  $('#book').classList.toggle('hide', !b);
+  if (!b) return;
+  $('#bTitle').textContent = b.title;
+  $('#bMeta').textContent = [b.author, b.date ? `모임 ${b.date}` : '', b.status === 'next' ? '다음에 읽을 책' : '함께 읽은 책'].filter(Boolean).join(' · ');
+  $('#bToggle').textContent = b.status === 'next' ? '모임 끝! 읽은 책으로' : '다음 책으로 되돌리기';
+  $('#bDelete').classList.toggle('hide', b.uid !== S.uid);
+  const tp = S.topics.filter(t => t.bookId === b.id).sort((a, c) => (a.createdAt || 0) - (c.createdAt || 0));
+  $('#topicList').innerHTML = tp.length ? tp.map(t => {
+    const mine = t.uid === S.uid;
+    return `<article class="card"><div class="who"><span>${esc(S.members[t.uid] || t.name)}${mine ? ' <span class="me">나</span>' : ''}</span>${mine ? `<button class="lnk" data-del="${esc(t.id)}">지우기</button>` : ''}</div><p>${esc(t.text)}</p></article>`;
+  }).join('') : '<p class="muted">아직 올라온 발제문이 없어요.</p>';
+  const n = S.notes[b.id] || {};
+  for (const [id, k] of [['#nQuote', 'quote'], ['#nOthers', 'others'], ['#nMine', 'mine']]) if (document.activeElement !== $(id)) $(id).value = n[k] || '';
+  renderAI(n.ai);
+}
+function renderAI(a) {
+  const out = $('#aiOut');
+  if (!a) { out.innerHTML = '<p class="muted" style="margin-top:12px">모임 후 내 기록을 남기고 ‘기록 종합하기’를 눌러 보세요.</p>'; return; }
+  const li = x => (x || []).map(v => `<li>${esc(v)}</li>`).join('');
+  out.innerHTML = `<div class="ai"><p class="sum">${esc(a.summary)}</p>
+  <div class="cards" style="margin-top:0"><div class="card"><h4>함께 모인 생각</h4><ul>${li(a.common)}</ul></div><div class="card"><h4>생각이 갈린 지점</h4><ul>${li(a.diverge)}</ul></div></div>
+  <div class="card" style="border-top:4px solid var(--plum)"><h4>내 생각의 핵심</h4><p>${esc(a.core)}</p><h4>다음에 뻗어나갈 생각</h4><ul>${li(a.next)}</ul></div>
+  ${a.carry ? `<div class="carry">다음 모임으로 가져갈 질문 — ${esc(a.carry)}</div>` : ''}
+  <p class="muted">${a.at ? new Date(a.at).toLocaleString('ko-KR') : ''} 종합</p></div>`;
+}
+
+/* ---------- 책 ---------- */
+$('#shelf').addEventListener('click', e => {
+  if (e.target.closest('#addOpen')) { $('#addForm').classList.remove('hide'); $('#addForm [name=date]').value = today(); $('#addForm [name=title]').focus(); return; }
+  const s = e.target.closest('.spine'); if (!s) return;
+  S.sel = s.dataset.id; $('#ideaBox').innerHTML = ''; render();
+  $('#book').scrollIntoView({ behavior: 'smooth' });
+});
+$('#addCancel').onclick = () => $('#addForm').classList.add('hide');
+$('#addForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), id = rid();
+  try {
+    await setDoc(doc(fs, 'books', id), { title: f.get('title').trim(), author: f.get('author').trim(), date: f.get('date'), status: f.get('status'), uid: S.uid, createdAt: Date.now() });
+    S.sel = id; e.target.reset(); e.target.classList.add('hide'); say('책장에 꽂았어요.');
+  } catch (err) { say('저장하지 못했어요: ' + err.code); }
+});
+$('#bToggle').onclick = () => { const b = S.books.find(x => x.id === S.sel); if (b) updateDoc(doc(fs, 'books', b.id), { status: b.status === 'next' ? 'done' : 'next' }); };
+let arm = 0;
+$('#bDelete').onclick = async e => {
+  if (Date.now() - arm > 4000) { arm = Date.now(); e.target.textContent = '한 번 더 누르면 삭제'; return; }
+  e.target.textContent = '책 삭제';
+  try { await deleteDoc(doc(fs, 'books', S.sel)); S.sel = null; } catch (err) { say('삭제하지 못했어요.'); }
+};
+
+/* ---------- 발제문 (공유) ---------- */
+$('#topicSave').onclick = async () => {
+  const t = $('#topicText').value.trim(); if (!t || !S.sel) return;
+  try { await setDoc(doc(fs, 'topics', rid()), { bookId: S.sel, text: t, uid: S.uid, name: S.name, createdAt: Date.now() }); $('#topicText').value = ''; }
+  catch (err) { say('올리지 못했어요: ' + err.code); }
+};
+$('#topicList').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (d) deleteDoc(doc(fs, 'topics', d.dataset.del)).catch(() => say('지우지 못했어요.')); });
+
+/* ---------- 내 기록 (나만 보기, 자동 저장) ---------- */
+let nt;
+['#nQuote', '#nOthers', '#nMine'].forEach(id => $(id).addEventListener('input', () => {
+  clearTimeout(nt); $('#nState').textContent = '입력 중…';
+  const bookId = S.sel;
+  nt = setTimeout(async () => {
+    try { await setDoc(doc(fs, 'users', S.uid, 'notes', bookId), { quote: $('#nQuote').value, others: $('#nOthers').value, mine: $('#nMine').value, updatedAt: Date.now() }, { merge: true }); $('#nState').textContent = '저장됨'; }
+    catch (err) { $('#nState').textContent = '저장하지 못했어요'; }
+  }, 800);
+}));
+
+/* ---------- Gemini ---------- */
+async function gemini(prompt) {
+  if (!S.set.geminiKey) { $('#setForm').classList.remove('hide'); throw new Error('먼저 ‘AI 설정’에서 Gemini API 키를 넣어 주세요.'); }
+  const model = S.set.model || 'gemini-3.8-flash';
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': S.set.geminiKey },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error?.message || 'AI 호출 실패');
+  const txt = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '{}';
+  return JSON.parse(txt.replace(/^```json|```$/g, '').trim());
+}
+$('#aiRun').onclick = async () => {
+  const b = S.books.find(x => x.id === S.sel); if (!b) return;
+  const n = S.notes[b.id] || {}, btn = $('#aiRun');
+  const tp = S.topics.filter(t => t.bookId === b.id).map(t => `- ${S.members[t.uid] || t.name}: ${t.text}`).join('\n') || '(없음)';
+  btn.disabled = true; $('#aiState').textContent = '기록을 읽는 중…';
+  try {
+    const a = await gemini(`너는 4명이 하는 독서모임의 기록을 정리하는 다정하고 깊이 있는 도우미야. 아래 기록만 근거로, 지어내지 말고 한국어로 정리해.
+기록한 사람: ${S.name}
+책: 《${b.title}》 ${b.author || ''}
+[멤버들의 발제문]
+${tp}
+[${S.name}이 적은 인상 깊은 구절]
+${n.quote || '(없음)'}
+[${S.name}이 모임에서 들은 다른 멤버들의 생각]
+${n.others || '(없음)'}
+[${S.name}의 생각]
+${n.mine || '(없음)'}
+
+다음 형식의 JSON만 출력해:
+{"summary":"모임 전체의 흐름과 핵심을 3~4문장으로","common":["여러 사람이 공통으로 닿은 생각 2~4개"],"diverge":["의견이 갈린 지점 2~3개, 누가 어떻게 달랐는지 이름과 함께"],"core":"${S.name} 생각의 핵심 한 문장","next":["${S.name}이 다음에 한 걸음 더 뻗어나갈 수 있는 질문이나 생각 3~4개. 다른 멤버 의견과 연결하거나 책 밖의 삶·사회·다른 작품으로 확장"],"carry":"다음 모임으로 이어 가져갈 열린 질문 하나"}`);
+    a.at = Date.now();
+    await setDoc(doc(fs, 'users', S.uid, 'notes', b.id), { ai: a }, { merge: true });
+    $('#aiState').textContent = '';
+  } catch (err) { $('#aiState').textContent = err.message; }
+  btn.disabled = false;
+};
+$('#topicIdea').onclick = async () => {
+  const b = S.books.find(x => x.id === S.sel); if (!b) return;
+  const box = $('#ideaBox'); box.innerHTML = '<p class="muted">발제 아이디어를 고르는 중…</p>';
+  const past = S.books.filter(x => x.id !== b.id && S.notes[x.id]?.ai).map(x => `《${x.title}》: ${(S.notes[x.id].ai.next || []).join(' / ')} / ${S.notes[x.id].ai.carry || ''}`).join('\n') || '(없음)';
+  const tp = S.topics.filter(t => t.bookId === b.id).map(t => '- ' + t.text).join('\n') || '(없음)';
+  try {
+    const r = await gemini(`독서모임 발제문을 준비하는 사람(${S.name})을 도와줘. 이번 책: 《${b.title}》 ${b.author || ''}.
+이 사람이 지난 모임들에서 이어오던 질문:
+${past}
+이미 올라온 발제문:
+${tp}
+이미 올라온 것과 겹치지 않으면서 이전 질문을 이어갈 수 있는 발제문 3개를 제안해. 책 내용을 확실히 모르면 줄거리를 지어내지 말고 주제·형식 중심으로 물어.
+JSON만: {"ideas":[{"q":"발제 질문 한두 문장","why":"왜 좋은 질문인지 한 문장"}]}`);
+    const ideas = r.ideas || [];
+    box.innerHTML = '<div class="cards">' + ideas.map((x, i) => `<div class="card"><p><b>${esc(x.q)}</b></p><p class="muted">${esc(x.why)}</p><button class="lnk" data-use="${i}" style="align-self:start">이걸로 쓰기</button></div>`).join('') + '</div>';
+    box.onclick = e => { const u = e.target.closest('[data-use]'); if (u) { $('#topicText').value = ideas[+u.dataset.use].q; $('#topicText').focus(); } };
+  } catch (err) { box.innerHTML = `<p class="muted">${esc(err.message)}</p>`; }
+};
+</script>
+</body>
+</html>
