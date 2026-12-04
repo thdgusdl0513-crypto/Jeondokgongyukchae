@@ -29,6 +29,7 @@
 /* open notebook */
 #book{padding-top:28px;padding-bottom:30px}.bhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding:22px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brown);border-radius:17px;box-shadow:var(--shadow)}.bhead h2{font-size:clamp(26px,4vw,38px);color:var(--plum);overflow-wrap:anywhere}.bhead #bToggle{font-size:13px;background:var(--wash);color:var(--plum);font-weight:700}.book-label{color:var(--brown);margin-bottom:5px}.toc{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;background:var(--bg);margin:12px 0 4px}.toc a{display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;min-height:46px;padding:8px;border-radius:11px;background:var(--card);border:1px solid var(--line);color:var(--plum);text-decoration:none;font-size:14px;font-weight:700}.toc a[aria-current=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.sec{margin-top:16px;padding:clamp(17px,3vw,26px);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);scroll-margin-top:72px}.sec h3{font-size:clamp(22px,3vw,27px);margin-bottom:6px;color:var(--plum);display:flex;align-items:center;flex-wrap:wrap;gap:4px}.sec h3 .tag{margin-left:auto}.sec>p{margin:7px 0 0}.section-icon{display:inline-grid;place-items:center;width:36px;height:36px;margin-right:4px;border-radius:11px;background:var(--wash);font-size:20px;flex:none}.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:9px;overflow-wrap:anywhere}.card .who{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:var(--plum)}.card .who>span:first-child:before{content:"🐻";font-size:16px;margin-right:7px}.card p{margin:0;white-space:pre-wrap}.me{font-size:12px;background:var(--gold);color:#513b26;padding:2px 8px;border-radius:99px}.lnk{background:none;border:0;padding:4px 7px;min-height:36px;color:var(--soft);font-size:13px;text-decoration:underline;text-underline-offset:3px}.composer{display:grid;gap:14px;margin-top:16px;padding:clamp(13px,3vw,20px);border-radius:14px;border:1px solid var(--line);background:var(--wash)}.composer .row button:not(.lnk){flex:1 1 auto}.composer #ideaBox:empty{display:none}.ai{margin-top:16px;display:grid;gap:14px}.ai .sum{font-family:"Gowun Batang",serif;font-size:19px;line-height:1.85;padding:18px 20px;background:var(--wash);border-radius:12px;border-left:4px solid var(--accent);margin:0}.ai h4{margin:6px 0 0;font-size:16px;color:var(--plum)}.ai ul{margin:0;padding-left:20px}.ai li{margin:6px 0}.carry{padding:16px 18px;border-radius:12px;background:var(--gold);color:#513b26;font-weight:700}.results{display:grid;gap:6px;max-height:340px;overflow-y:auto}.results:empty{display:none}.hit{display:flex;gap:12px;align-items:center;text-align:left;padding:9px;min-height:72px;border-radius:10px}.hit img,.hit .ph{width:44px;height:62px;object-fit:cover;border-radius:3px;flex:none;background:var(--line)}.hit span{display:grid}.hit small{color:var(--soft)}.cover{width:76px;height:108px;object-fit:cover;border-radius:4px;box-shadow:0 4px 12px #0003;flex:none}.card textarea{min-height:90px}.empty-state{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:12px;padding:19px 12px;margin:0;background:var(--paper)}.empty-state span{display:block;font-size:24px;margin-bottom:4px}.footer-note{padding:24px 12px calc(30px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-family:"Gowun Batang",serif;font-size:14px}.footer-note p{margin:4px 0}.footer-note .eyebrow{font-size:10px;color:var(--brown)}#backTop{font-size:12px;min-height:36px;padding:5px 12px;margin-top:8px}
 .pw-wrap{position:relative;display:block}.pw-wrap input{padding-right:70px}.pw-eye{position:absolute;right:5px;top:calc(50% + 2.5px);transform:translateY(-50%);min-height:38px;padding:4px 11px;font-size:13px;border:0;background:var(--wash);color:var(--plum);font-weight:700;border-radius:9px}.pw-eye:hover{transform:translateY(-50%)!important;box-shadow:none!important}
+textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
 @media(max-width:560px){.band{padding-inline:15px}.hero{gap:6px;padding:23px 18px}.hero .bear-art{width:90px}.hero h1{font-size:27px}.hero .muted{font-size:13px}.top{gap:8px}.brand{font-size:15px}.brand-mark{width:32px;height:32px}.top-tools{gap:4px}.top-tools button{padding:5px 7px}.shelf-heading{align-items:flex-start}.shelf-heading h2{font-size:23px}.shelf-actions{width:100%;justify-content:space-between}.shelf{min-height:264px;padding-inline:12px}.spine{width:66px}.bhead{padding:16px}.bhead>.row:last-child{width:100%}.toc{gap:4px}.toc a{font-size:12px;padding:6px 4px;gap:3px}.sec{padding:15px}.sec h3{font-size:22px}.section-icon{width:30px;height:30px;font-size:17px;margin-right:2px}.tag{font-size:10px;padding:4px 6px}.composer{padding:12px}.composer button{font-size:14px}.box .row{font-size:12px}.shelf.list-view{grid-template-columns:1fr 1fr}.shelf.list-view .spine{padding:10px;font-size:14px}.shelf.list-view .empty{grid-column:1/-1}}
 @media(max-width:360px){.hero .bear-art{width:70px}.hero h1{font-size:24px}.shelf.list-view{grid-template-columns:1fr}.toc a{font-size:11px}.section-icon{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -100,7 +101,7 @@
    <h3><span class="section-icon" aria-hidden="true">📓</span>내 기록<span class="tag pri">🔒 나만 보기</span></h3>
    <p class="muted">모임에서 들은 이야기와 내 생각을 남겨요. 다른 멤버는 볼 수 없어요. 입력하면 자동 저장돼요.</p>
    <div class="composer">
-    <label>인상 깊은 구절<input id="nQuote" placeholder="책에서 마음에 남은 한 줄"></label>
+    <label>인상 깊은 구절<textarea id="nQuote" class="short" rows="1" placeholder="책에서 마음에 남은 한 줄"></textarea></label>
     <label>다른 멤버들의 생각 · 의견 (모임에서 들은 것)<textarea id="nOthers" placeholder="예: 유정 - 주인공이 이기적이라고 봄 / ○○ - 시대 배경 때문이라고 함"></textarea></label>
     <label>내 생각 · 달라진 점<textarea id="nMine" placeholder="모임 전후로 내 생각이 어떻게 움직였나요?"></textarea></label>
     <div class="row" style="justify-content:space-between"><span class="muted" id="nState"></span><button class="lnk" id="nDel">내 기록 지우기</button></div>
@@ -130,6 +131,7 @@
   links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-current',String(on));a.setAttribute('aria-selected',String(on))});
   document.querySelectorAll('#book .sec').forEach(el=>el.classList.toggle('hide',el.id!==id));
   store('bc-ui-tab',id);
+  window.growAll?.();
  };
  links.forEach(a=>{a.setAttribute('role','tab');a.addEventListener('click',e=>{e.preventDefault();tab(a.hash.slice(1));const t=document.querySelector('.toc');if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'})})});
  document.querySelector('.toc').setAttribute('role','tablist');
@@ -162,6 +164,12 @@ const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 // 한글 이름을 Firebase가 받는 이메일 형식으로 바꿔요 (실제 메일은 쓰지 않아요)
 const toEmail = n => 'm' + [...new TextEncoder().encode(n.trim())].map(b => b.toString(16).padStart(2, '0')).join('') + '@bookclub.app';
 const say = t => $('#status').textContent = t;
+// 글이 길어져도 칸 안에서 스크롤하지 않고 한눈에 보이도록, 내용만큼 칸이 늘어나요
+const grow = el => { if (!el || !el.offsetParent) return; el.classList.add('grow'); el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; };
+const growAll = () => document.querySelectorAll('textarea').forEach(grow);
+window.growAll = growAll;
+document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') grow(e.target); });
+window.addEventListener('resize', growAll);
 
 const S = { uid: null, name: '', members: {}, books: [], topics: [], notes: {}, sel: null, set: {} };
 let unsubs = [];
@@ -251,6 +259,7 @@ function renderBook() {
   renderTopics(b);
   const n = S.notes[b.id] || {};
   for (const [id, k] of [['#nQuote', 'quote'], ['#nOthers', 'others'], ['#nMine', 'mine']]) if (document.activeElement !== $(id)) $(id).value = n[k] || '';
+  requestAnimationFrame(growAll);
 }
 function renderTopics(b) {
   const tp = S.topics.filter(t => t.bookId === b.id).sort((a, c) => (a.createdAt || 0) - (c.createdAt || 0));
@@ -337,14 +346,14 @@ $('#bDelete').onclick = async e => {
 /* ---------- 발제문 (공유) ---------- */
 $('#topicSave').onclick = async () => {
   const t = $('#topicText').value.trim(); if (!t || !S.sel) return;
-  try { await setDoc(doc(fs, 'topics', rid()), { bookId: S.sel, text: t, uid: S.uid, name: S.name, createdAt: Date.now() }); $('#topicText').value = ''; }
+  try { await setDoc(doc(fs, 'topics', rid()), { bookId: S.sel, text: t, uid: S.uid, name: S.name, createdAt: Date.now() }); $('#topicText').value = ''; growAll(); }
   catch (err) { say('올리지 못했어요: ' + err.code); }
 };
 const curBook = () => S.books.find(x => x.id === S.sel);
 $('#topicList').addEventListener('input', e => { if (e.target.id === 'editBox') S.editText = e.target.value; });
 $('#topicList').addEventListener('click', async e => {
   const t = e.target, b = curBook();
-  if (t.dataset.edit) { S.editId = t.dataset.edit; S.editText = null; S.delArm = null; renderTopics(b); $('#editBox')?.focus(); }
+  if (t.dataset.edit) { S.editId = t.dataset.edit; S.editText = null; S.delArm = null; renderTopics(b); grow($('#editBox')); $('#editBox')?.focus(); }
   else if ('cancel' in t.dataset) { S.editId = null; renderTopics(b); }
   else if (t.dataset.save) {
     const v = ($('#editBox')?.value || '').trim(); if (!v) return;
@@ -364,7 +373,7 @@ $('#nDel').onclick = async e => {
   e.target.textContent = '내 기록 지우기'; clearTimeout(nt);
   try {
     await setDoc(doc(fs, 'users', S.uid, 'notes', S.sel), { quote: '', others: '', mine: '', updatedAt: Date.now() });
-    ['#nQuote', '#nOthers', '#nMine'].forEach(id => $(id).value = ''); $('#nState').textContent = '기록을 지웠어요';
+    ['#nQuote', '#nOthers', '#nMine'].forEach(id => $(id).value = ''); growAll(); $('#nState').textContent = '기록을 지웠어요';
   } catch (err) { say('지우지 못했어요.'); }
 };
 
