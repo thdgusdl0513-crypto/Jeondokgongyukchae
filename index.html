@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#284b3b">
 <title>독서모임 기록집</title>
+<!-- 홈 화면 아이콘 -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="독서모임">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -291,15 +297,24 @@ $('#addForm').addEventListener('submit', async e => {
 });
 $('#bEdit').onclick = () => openForm(S.books.find(x => x.id === S.sel));
 
-// 다음(카카오) 책 검색 — Vercel 서버 함수 /api/book 을 거쳐요
+// 다음(카카오) 책 검색 — Vercel 서버 함수 /api/book 을 먼저 쓰고, 없으면 카카오에 바로 요청해요
 let hits = [];
+const KAKAO_KEY = '408241440d3fac35190402c9ef44302c'; // 카카오 REST API 키
 async function searchBook() {
   const q = $('#qBook').value.trim(); if (!q) return;
   const box = $('#qRes'); box.innerHTML = '<p class="muted">찾는 중…</p>';
   try {
-    const r = await fetch('/api/book?query=' + encodeURIComponent(q));
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || '검색에 실패했어요.');
+    let j = null;
+    try {
+      const r = await fetch('/api/book?query=' + encodeURIComponent(q));
+      if (r.ok && (r.headers.get('content-type') || '').includes('json')) j = await r.json();
+    } catch (_) {}
+    if (!j) {
+      const r = await fetch('https://dapi.kakao.com/v3/search/book?size=10&query=' + encodeURIComponent(q), { headers: { Authorization: 'KakaoAK ' + KAKAO_KEY } });
+      const k = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error('검색 오류(' + r.status + '): ' + (k.message || k.msg || '카카오 키를 확인해 주세요.'));
+      j = k;
+    }
     hits = j.documents || [];
     box.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" class="hit" data-hit="${i}">${/^https:\/\//.test(h.thumbnail) ? `<img src="${esc(h.thumbnail)}" alt="">` : '<i class="ph"></i>'}<span><b>${esc(h.title)}</b><small>${esc((h.authors || []).join(', '))} · ${esc(h.publisher)}</small></span></button>`).join('') : '<p class="muted">검색 결과가 없어요. 아래에 직접 적어도 돼요.</p>';
   } catch (err) { box.innerHTML = `<p class="muted">${esc(err.message)} 아래에 직접 적어도 돼요.</p>`; }
