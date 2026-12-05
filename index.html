@@ -45,6 +45,11 @@
 .op-etc{padding-top:8px;border-top:1px dashed var(--line)}
 .icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.icon-grid button{font-size:30px;min-height:62px;padding:0;border-radius:14px;background:var(--paper)}.icon-grid button[aria-pressed=true]{background:var(--gold);border-color:var(--brown);box-shadow:0 0 0 2px var(--brown)}#iconState:empty{display:none}
 #topicList .av.icon{font-size:22px;background:var(--wash)}#topicList .mine .av.icon{background:var(--gold)}#iconBtn #myIcon{font-size:15px}
+.fx-btns .mic{margin-right:auto}.mic.on{background:#a33b3b;color:#fff;border-color:#a33b3b;animation:micpulse 1.4s ease-in-out infinite}
+@keyframes micpulse{50%{box-shadow:0 0 0 6px #a33b3b33}}.mic-hint{font-size:13px;color:var(--soft);min-height:0;margin:0}.mic-hint:empty{display:none}
+.vz{margin-top:14px}#vzOpen{width:100%;display:grid;gap:1px;min-height:58px}#vzOpen small{font-weight:400;font-size:12px;opacity:.85}#vzState:empty{display:none}
+.vzp{display:grid;gap:8px}.vzp-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:11px;cursor:pointer}
+.vzp-row input{width:20px;height:20px;margin-top:3px}.vzp-row span{display:grid;gap:2px}.vzp-row b{font-size:13px;color:var(--brown)}.vzp-row p{margin:0;white-space:pre-wrap}
 textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
 @media(max-width:560px){.band{padding-inline:15px}.hero{gap:6px;padding:23px 18px}.hero .bear-art{width:90px}.hero h1{font-size:27px}.hero .muted{font-size:13px}.top{gap:8px}.brand{font-size:15px}.brand-mark{width:32px;height:32px}.top-tools{gap:4px}.top-tools button{padding:5px 7px}.shelf-heading{align-items:flex-start}.shelf-heading h2{font-size:23px}.shelf-actions{width:100%;justify-content:space-between}.shelf{min-height:264px;padding-inline:12px}.spine{width:66px}.bhead{padding:16px}.bhead>.row:last-child{width:100%}.toc{gap:4px}.toc a{font-size:12px;padding:6px 4px;gap:3px}.sec{padding:15px}.sec h3{font-size:22px}.section-icon{width:30px;height:30px;font-size:17px;margin-right:2px}.tag{font-size:10px;padding:4px 6px}.composer{padding:12px}.composer button{font-size:14px}.box .row{font-size:12px}.shelf.list-view{grid-template-columns:1fr 1fr}.shelf.list-view .spine{padding:10px;font-size:14px}.shelf.list-view .empty{grid-column:1/-1}}
 @media(max-width:360px){.hero .bear-art{width:70px}.hero h1{font-size:24px}.shelf.list-view{grid-template-columns:1fr}.toc a{font-size:11px}.section-icon{display:none}}
@@ -109,13 +114,22 @@ textarea.grow{overflow:hidden;resize:none}textarea.short{min-height:52px}
    <div class="cards" id="topicList"></div>
    <div class="composer">
     <label>내 발제문<textarea id="topicText" placeholder="예: 주인공이 끝내 떠나지 않은 이유는 두려움일까, 책임일까?"></textarea></label>
-    <div class="row"><button class="pri" id="topicSave">발제문 올리기</button></div>
+    <div class="row"><button type="button" class="mic hide" data-mic id="topicMic">🎤 말로 쓰기</button><button class="pri" id="topicSave">발제문 올리기</button></div>
    </div>
   </div>
 
   <div class="sec" id="s-notes">
    <h3><span class="section-icon" aria-hidden="true">📓</span>내 기록<span class="tag pri">🔒 나만 보기</span></h3>
    <p class="muted">모임에서 들은 이야기와 내 생각을 남겨요. 다른 멤버는 볼 수 없어요. 글을 누르면 고칠 수 있고, ‘저장’을 누르면 그대로 고정돼요.</p>
+   <div class="vz">
+    <button type="button" class="pri" id="vzOpen">🎤 말로 정리하기 <small>AI가 칸에 나눠 넣어요</small></button>
+    <div id="vzPanel" class="composer hide">
+     <label>모임에서 나온 이야기를 편하게 말하거나 적어 주세요<textarea id="vzText" placeholder="예: 첫 번째 발제 핵심은 좋은 삶의 기준이었어. 유정은 관계에서 의미를 찾았다고 했고, 나는 …"></textarea></label>
+     <div class="row"><button type="button" class="mic hide" data-mic>🎤 말로 쓰기</button><button type="button" class="pri" id="vzRun">AI로 칸에 나누기</button><button type="button" id="vzClose">닫기</button></div>
+     <p class="muted" id="vzState" style="margin:0"></p>
+     <div id="vzPreview"></div>
+    </div>
+   </div>
    <div class="composer">
     <div class="fx-l"><b>인상 깊은 구절</b><div class="fx" data-k="quote" data-ph="책에서 마음에 남은 한 줄"></div></div>
     <div class="opwrap"><b class="op-title">발제별 의견 정리</b><p class="muted" style="margin:2px 0 0">발제마다 핵심 주제, 각 사람의 의견, 기타 이야기를 적어요. 나만 볼 수 있어요.</p><div id="opBox"></div></div>
@@ -183,6 +197,8 @@ const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 // 한글 이름을 Firebase가 받는 이메일 형식으로 바꿔요 (실제 메일은 쓰지 않아요)
 const toEmail = n => 'm' + [...new TextEncoder().encode(n.trim())].map(b => b.toString(16).padStart(2, '0')).join('') + '@bookclub.app';
 const say = t => $('#status').textContent = t;
+// 말로 쓰기: 휴대폰 브라우저의 음성 인식으로 말을 글자로 받아 적어요 (AI 요약 없음)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 // 글이 길어져도 칸 안에서 스크롤하지 않고 한눈에 보이도록, 내용만큼 칸이 늘어나요
 const grow = el => { if (!el || !el.offsetParent) return; el.classList.add('grow'); el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; };
 const growAll = () => document.querySelectorAll('textarea').forEach(grow);
@@ -302,7 +318,7 @@ function fxHtml(el, n) {
   const k = el.dataset.k;
   if (FX.key === k && FX.book === S.sel) {
     if (el.querySelector('.fx-edit')) return;            // 고치는 중이면 그대로 둬요
-    el.innerHTML = `<div class="fx-edit"><textarea>${esc(FX.draft)}</textarea><div class="fx-btns"><button type="button" data-fx="cancel">취소</button><button type="button" class="pri" data-fx="save">저장</button></div></div>`;
+    el.innerHTML = `<div class="fx-edit"><textarea>${esc(FX.draft)}</textarea><div class="fx-btns">${SR ? '<button type="button" class="mic" data-mic>🎤 말로 쓰기</button>' : ''}<button type="button" data-fx="cancel">취소</button><button type="button" class="pri" data-fx="save">저장</button></div></div>`;
     const ta = el.querySelector('textarea'); grow(ta); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
     return;
   }
@@ -324,6 +340,7 @@ $('#s-notes').addEventListener('input', e => { if (e.target.closest('.fx-edit'))
 $('#s-notes').addEventListener('click', async e => {
   const b = e.target.closest('[data-fx]'); if (!b) return;
   const act = b.dataset.fx, k = b.closest('.fx').dataset.k;
+  stopMic();
   if (act === 'open') {
     if (FX.key && FX.key !== k && !(await fxSave())) return;   // 다른 칸을 고치던 중이면 먼저 저장
     FX.key = k; FX.book = S.sel; FX.draft = fxGet(S.notes[S.sel] || {}, k);
@@ -418,11 +435,125 @@ $('#bDelete').onclick = async e => {
 
 /* ---------- 발제문 (공유) ---------- */
 $('#topicSave').onclick = async () => {
+  stopMic();
   const t = $('#topicText').value.trim(); if (!t || !S.sel) return;
   try { await setDoc(doc(fs, 'topics', rid()), { bookId: S.sel, text: t, uid: S.uid, name: S.name, createdAt: Date.now() }); $('#topicText').value = ''; growAll(); }
   catch (err) { say('올리지 못했어요: ' + err.code); }
 };
 const curBook = () => S.books.find(x => x.id === S.sel);
+
+/* ---------- 말로 쓰기 (마이크) ---------- */
+let mic = null;
+function stopMic() {
+  if (!mic) return;
+  const m = mic; mic = null; m.keep = false;
+  try { m.rec.stop(); } catch (_) {}
+  m.btn.classList.remove('on'); m.btn.textContent = '🎤 말로 쓰기'; m.hint.remove();
+}
+function startMic(ta, btn) {
+  const rec = new SR();
+  rec.lang = 'ko-KR'; rec.continuous = true; rec.interimResults = true;
+  const hint = document.createElement('p'); hint.className = 'mic-hint'; hint.setAttribute('aria-live', 'polite');
+  ta.after(hint);
+  mic = { rec, ta, btn, hint, keep: true };
+  btn.classList.add('on'); btn.textContent = '■ 멈추기'; hint.textContent = '듣고 있어요… 말해 보세요.';
+  rec.onresult = e => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) {
+        const add = r[0].transcript.trim();
+        if (add) { ta.value = ta.value + (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + add; ta.dispatchEvent(new Event('input', { bubbles: true })); }
+      } else interim += r[0].transcript;
+    }
+    hint.textContent = interim ? '듣는 중: ' + interim : '듣고 있어요…';
+  };
+  rec.onerror = e => {
+    if (e.error === 'no-speech' || e.error === 'aborted') return;
+    const msg = { 'not-allowed': '마이크 사용이 허용되지 않았어요. 브라우저 설정에서 마이크를 허용해 주세요.', 'service-not-allowed': '이 화면에서는 음성 인식을 쓸 수 없어요. 사파리나 크롬 브라우저에서 열어 주세요.', 'network': '음성 인식에 인터넷 연결이 필요해요.' }[e.error] || '음성 인식 오류: ' + e.error;
+    const m = mic; stopMic(); if (m) say(msg); else say(msg);
+  };
+  // 잠깐 조용하면 브라우저가 멈추므로, '멈추기'를 누를 때까지 다시 켜요
+  rec.onend = () => { if (mic && mic.rec === rec && mic.keep) { try { rec.start(); } catch (_) { stopMic(); } } };
+  try { rec.start(); } catch (_) { stopMic(); say('마이크를 켜지 못했어요.'); }
+}
+if (SR) document.querySelectorAll('[data-mic].hide').forEach(b => b.classList.remove('hide'));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mic]'); if (!b || !SR) return;
+  if (mic && mic.btn === b) return stopMic();
+  stopMic();
+  const ta = b.closest('.fx-edit, .composer')?.querySelector('textarea'); if (!ta) return;
+  startMic(ta, b);
+});
+
+/* ---------- 말로 정리하기 → AI가 칸에 나누기 ---------- */
+async function askAI(prompt) {
+  const token = await auth.currentUser.getIdToken();
+  const r = await fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ prompt }) });
+  const j = await r.json().catch(() => null);
+  if (!j) throw new Error(location.hostname.endsWith('github.io')
+    ? 'AI는 Vercel 주소(….vercel.app)에서만 쓸 수 있어요.'
+    : `AI 서버(/api/ai)를 찾지 못했어요 (${r.status}). api 폴더에 ai.js가 있는지 확인해 주세요.`);
+  if (!r.ok) throw new Error(j.error || `AI 호출에 실패했어요 (${r.status}).`);
+  return j.result;
+}
+let vzPlan = [];
+$('#vzOpen').onclick = () => { $('#vzPanel').classList.toggle('hide'); if (!$('#vzPanel').classList.contains('hide')) { $('#vzText').focus(); growAll(); } };
+$('#vzClose').onclick = () => { stopMic(); $('#vzPanel').classList.add('hide'); };
+$('#vzRun').onclick = async () => {
+  const b = curBook(), said = $('#vzText').value.trim(); if (!b) return;
+  if (!said) return $('#vzState').textContent = '먼저 말하거나 적어 주세요.';
+  stopMic();
+  const tp = bookTopics(b), ms = memberOrder(), btn = $('#vzRun');
+  btn.disabled = true; $('#vzState').textContent = 'AI가 칸에 나누는 중…'; $('#vzPreview').innerHTML = '';
+  try {
+    const r = await askAI(`너는 독서모임 기록 정리 도우미야. 아래 '말한 내용'을 읽고 기록 칸에 나눠 넣어.
+규칙: 말한 내용에 없는 것은 지어내지 말고 빈 문자열로 둬. 말투는 정리된 메모처럼 간결한 한국어 문장. "나/내가/저"는 ${S.name}이야.
+책: 《${b.title}》 ${b.author || ''}
+멤버(id: 이름): ${ms.map(([id, n]) => `${id}: ${n}${id === S.uid ? '(말한 사람)' : ''}`).join(', ')}
+발제 목록(id: 질문):
+${tp.map((t, i) => `${t.id}: [발제 ${i + 1}] ${t.text}`).join('\n') || '(없음)'}
+칸 설명: quote=책의 인상 깊은 구절, mine=${S.name} 본인의 생각·달라진 점, others=특정 발제와 상관없이 나온 이야기, topics[].core=그 발제의 핵심 주제(한두 문장), topics[].opinions[멤버id]=그 사람이 그 발제에서 낸 의견, topics[].etc=그 발제에서 나온 기타 이야기. 어느 발제인지 애매하면 others에 넣어.
+[말한 내용 시작]
+${said}
+[말한 내용 끝]
+JSON만 출력: {"quote":"","mine":"","others":"","topics":[{"id":"발제id","core":"","etc":"","opinions":{"멤버id":"의견"}}]}`);
+    const tid = new Set(tp.map(t => t.id)), mid = new Set(ms.map(m => m[0])), num = Object.fromEntries(tp.map((t, i) => [t.id, i + 1]));
+    vzPlan = [];
+    const add = (k, label, v) => { v = String(v || '').trim(); if (v) vzPlan.push({ k, label, v }); };
+    add('quote', '인상 깊은 구절', r.quote);
+    for (const t of r.topics || []) {
+      if (!tid.has(t.id)) continue;
+      add(`op:${t.id}:_core`, `발제 ${num[t.id]} · 핵심 주제`, t.core);
+      for (const [u, v] of Object.entries(t.opinions || {})) if (mid.has(u)) add(`op:${t.id}:${u}`, `발제 ${num[t.id]} · ${S.members[u]}${u === S.uid ? ' (나)' : ''}`, v);
+      add(`op:${t.id}:_etc`, `발제 ${num[t.id]} · 기타`, t.etc);
+    }
+    add('others', '그 밖에 나온 이야기', r.others);
+    add('mine', '내 생각 · 달라진 점', r.mine);
+    if (!vzPlan.length) { $('#vzState').textContent = '넣을 내용을 찾지 못했어요. 조금 더 자세히 말해 주세요.'; return; }
+    $('#vzState').textContent = '이렇게 나눴어요. 넣을 것만 체크하고 ‘칸에 넣기’를 누르세요. 원래 적힌 글 뒤에 이어 붙여요.';
+    $('#vzPreview').innerHTML = `<div class="vzp">${vzPlan.map((p, i) => `<label class="vzp-row"><input type="checkbox" checked data-i="${i}"><span><b>${esc(p.label)}</b><p>${esc(p.v)}</p></span></label>`).join('')}<div class="row"><button type="button" class="pri" id="vzApply">칸에 넣기</button><button type="button" id="vzRedo">다시 나누기</button></div></div>`;
+  } catch (err) { $('#vzState').textContent = err.message; }
+  finally { btn.disabled = false; }
+};
+$('#vzPreview').addEventListener('click', async e => {
+  if (e.target.id === 'vzRedo') return $('#vzRun').click();
+  if (e.target.id !== 'vzApply') return;
+  const bid = S.sel, n = S.notes[bid] || {}, patch = { updatedAt: Date.now() };
+  const join = (old, v) => old ? old.replace(/\s+$/, '') + '\n' + v : v;
+  for (const box of $('#vzPreview').querySelectorAll('input[data-i]')) {
+    if (!box.checked) continue;
+    const { k, v } = vzPlan[+box.dataset.i];
+    if (k.startsWith('op:')) { const [, t, u] = k.split(':'); ((patch.byTopic ??= {})[t] ??= {})[u] = join(n.byTopic?.[t]?.[u], v); }
+    else patch[k] = join(n[k], v);
+  }
+  e.target.disabled = true;
+  try {
+    await setDoc(doc(fs, 'users', S.uid, 'notes', bid), patch, { merge: true });
+    $('#vzText').value = ''; $('#vzPreview').innerHTML = ''; $('#vzState').textContent = '칸에 넣었어요. 아래에서 확인하고, 글을 눌러 고칠 수 있어요.';
+    vzPlan = []; growAll();
+  } catch (err) { $('#vzState').textContent = '넣지 못했어요. 다시 눌러 주세요.'; e.target.disabled = false; }
+});
 
 /* ---------- 내 동물 아이콘 ---------- */
 const ANIMALS = ['🐻','🐰','🦊','🐱','🐶','🐼','🐨','🐯','🦁','🐸','🐧','🦉','🐹','🦔','🐿️','🐳','🦌','🐢','🐥','🦝'];
