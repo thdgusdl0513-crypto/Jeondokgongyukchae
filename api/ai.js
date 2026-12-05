@@ -59,7 +59,9 @@ async function askGemini(prompt, key) {
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST만 쓸 수 있어요.' });
 
-  const CLAUDE_KEY = process.env.ANTHROPIC_API_KEY, GEMINI_KEY = process.env.GEMINI_API_KEY;
+  // 환경변수에 키 말고 다른 글자(예시 명령어 등)가 같이 들어가도 키 부분만 골라 써요
+  const CLAUDE_KEY = (String(process.env.ANTHROPIC_API_KEY || '').match(/sk-ant-[A-Za-z0-9_\-]+/) || [])[0];
+  const GEMINI_KEY = String(process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
   if (!CLAUDE_KEY && !GEMINI_KEY) return res.status(500).json({ error: 'Vercel 환경변수에 ANTHROPIC_API_KEY 또는 GEMINI_API_KEY를 넣고 Redeploy 해 주세요.' });
 
   // 1) 로그인 토큰 + 모임 멤버인지 확인 (멤버만 읽을 수 있는 members 문서를 사용자 토큰으로 읽어 봐요)
@@ -89,6 +91,8 @@ module.exports = async (req, res) => {
     }
     return res.status(200).json({ result });
   } catch (e) {
-    return res.status(500).json({ error: e.message || 'AI 호출 중 문제가 생겼어요.' });
+    // 오류 문구에 키가 섞여 화면에 보이지 않게 가려요
+    const msg = String(e.message || 'AI 호출 중 문제가 생겼어요.').replace(/sk-ant-[A-Za-z0-9_\-]+/g, '(키 가림)').replace(/AIza[0-9A-Za-z_\-]+|AQ\.[0-9A-Za-z_\-]+/g, '(키 가림)');
+    return res.status(500).json({ error: /invalid header value/i.test(msg) ? 'Vercel 환경변수의 키 값이 올바르지 않아요. 키만 넣었는지 확인해 주세요.' : msg });
   }
 };
